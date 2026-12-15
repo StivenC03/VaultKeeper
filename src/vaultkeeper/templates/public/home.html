@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Your passwords, locked away.</h1>
+  <p class="lead">
+    VaultKeeper keeps your credentials in an encrypted vault, protected by your master
+    password and a second factor from your authenticator app.
+  </p>
+  {% block hero_actions %}{% endblock %}
+</section>
+
+<section class="features">
+  <article class="card">
+    <h2>Encrypted vault</h2>
+    <p>Every field of every entry is encrypted with AES-256-GCM under a key that belongs only to you.</p>
+  </article>
+  <article class="card">
+    <h2>Two factors, always</h2>
+    <p>Signing in needs your master password and a TOTP code. No recovery path skips the second factor.</p>
+  </article>
+  <article class="card">
+    <h2>Strong passwords</h2>
+    <p>Generate random passwords or passphrases and see how long they would resist a guessing attack.</p>
+  </article>
+  <article class="card">
+    <h2>Tamper-evident log</h2>
+    <p>Logins, failures and accesses to your entries are recorded in a hash-chained security log.</p>
+  </article>
+</section>
+{% endblock %}
