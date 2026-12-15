@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<section class="panel panel--medium">
+  <h1>{{ heading }}</h1>
+  <form method="post" action="{{ action }}" class="form" autocomplete="off">
+    <input type="hidden" name="{{ csrf_field }}" value="{{ csrf_token }}">
+    <div class="field">
+      <label for="title">Title</label>
+      <input id="title" name="title" type="text" value="{{ values.title }}" maxlength="{{ limits.title }}"
+             required autofocus placeholder="e.g. University e-mail">
+    </div>
+    <div class="field">
+      <label for="url">Address</label>
+      <input id="url" name="url" type="text" inputmode="url" value="{{ values.url }}"
+             maxlength="{{ limits.url }}" placeholder="https://example.com">
+    </div>
+    <div class="field">
+      <label for="username">Username or e-mail</label>
+      <input id="username" name="username" type="text" value="{{ values.username }}"
+             maxlength="{{ limits.username }}" autocapitalize="none" spellcheck="false">
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <div class="input-row">
+        <input id="password" name="password" type="password" value="{{ values.password }}"
+               maxlength="{{ limits.password }}" autocomplete="new-password" spellcheck="false">
+        <button type="button" class="btn btn--ghost btn--small" data-toggle-password="password">Show</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="tags">Tags</label>
+      <input id="tags" name="tags" type="text" value="{{ values.tags }}" maxlength="{{ limits.tags }}"
+             placeholder="work, email">
+      <span class="hint">Separated by commas.</span>
+    </div>
+    <div class="field">
+      <label for="notes">Notes</label>
+      <textarea id="notes" name="notes" maxlength="{{ limits.notes }}">{{ values.notes }}</textarea>
+    </div>
+    <div class="actions actions--left">
+      <button type="submit" class="btn">Save</button>
+      <a class="btn btn--ghost" href="{{ '/vault/' ~ entry_id if entry_id else '/vault' }}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

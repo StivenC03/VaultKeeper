@@ -1,9 +1,44 @@
 {% extends "base.html" %}
 {% block title %}Vault{% endblock %}
 {% block content %}
-<section class="panel">
+<div class="page-head">
   <h1>Your vault</h1>
-  <p class="muted">Signed in as <strong>{{ session.username }}</strong>.</p>
-  <p>The encrypted vault is being built: entries will appear here.</p>
+  <a class="btn" href="/vault/new">New entry</a>
+</div>
+
+<form method="get" action="/vault" class="search" role="search">
+  <label for="q" class="visually-hidden">Search</label>
+  <input id="q" name="q" type="search" value="{{ q }}" maxlength="100"
+         placeholder="Search by title, address, username or tag" autocomplete="off">
+  <button type="submit" class="btn btn--ghost">Search</button>
+  {% if q %}<a class="btn btn--ghost" href="/vault">Clear</a>{% endif %}
+</form>
+
+{% if entries %}
+<section class="panel table-panel">
+  <table class="table">
+    <thead><tr><th>Title</th><th>Username</th><th>Address</th><th>Tags</th><th>Updated</th></tr></thead>
+    <tbody>
+      {% for e in entries %}
+      <tr>
+        <td><a href="/vault/{{ e.id }}">{{ e.title }}</a></td>
+        <td>{{ e.username }}</td>
+        <td class="truncate">{% if e.url %}{{ e.url }}{% endif %}</td>
+        <td>{% for t in e.tag_list %}<span class="tag">{{ t }}</span>{% endfor %}</td>
+        <td class="nowrap muted">{{ e.updated_at.strftime('%d/%m/%Y') }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
 </section>
+<p class="muted small">{{ entries | length }} {{ 'entry' if entries | length == 1 else 'entries' }}{% if q %} matching "{{ q }}"{% endif %}.</p>
+{% elif q %}
+<section class="panel empty"><p>No entry matches "{{ q }}".</p></section>
+{% else %}
+<section class="panel empty">
+  <h2>Your vault is empty</h2>
+  <p class="muted">Add your first credential: every field is encrypted before it is stored.</p>
+  <a class="btn" href="/vault/new">Add an entry</a>
+</section>
+{% endif %}
 {% endblock %}
