@@ -1,0 +1,19 @@
+# Normalise line endings in the repository
+* text=auto
+
+# Files run inside Linux containers or by bash must keep LF endings
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.py text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.ini text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+
+*.png binary
+*.ico binary
