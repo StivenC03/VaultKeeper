@@ -18,14 +18,19 @@
         <span>VaultKeeper</span>
       </a>
       <nav class="nav" aria-label="Main">
+        {% set path = request.url.path %}
         {% if signed_in %}
-          {% block nav_signed_in %}{% endblock %}
+          <a href="/vault" {% if path.startswith('/vault') %}aria-current="page"{% endif %}>Vault</a>
+          <span class="nav__user">{{ session.username }}</span>
           <form method="post" action="/logout" class="inline">
             <input type="hidden" name="{{ csrf_field }}" value="{{ csrf_token }}">
-            <button type="submit" class="btn btn--ghost">Log out</button>
+            <button type="submit" class="btn btn--ghost btn--small">Log out</button>
           </form>
+        {% elif session %}
+          <span class="nav__user">{{ session.username }}</span>
         {% else %}
-          {% block nav_anonymous %}{% endblock %}
+          <a href="/login" {% if path == '/login' %}aria-current="page"{% endif %}>Log in</a>
+          <a href="/register" class="btn btn--small">Create account</a>
         {% endif %}
       </nav>
     </div>

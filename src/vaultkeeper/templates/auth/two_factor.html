@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Verification code{% endblock %}
+{% block content %}
+<section class="panel panel--narrow">
+  <h1>Verification code</h1>
+  <p class="muted">Step 2 of 2: enter the 6-digit code shown by your authenticator app.</p>
+  <form method="post" action="/2fa" class="form">
+    {% include "auth/_csrf.html" %}
+    <div class="field">
+      <label for="code">Code</label>
+      <input id="code" name="code" type="text" inputmode="numeric" pattern="[0-9 ]{6,7}"
+             autocomplete="one-time-code" maxlength="7" class="code-input" required autofocus>
+    </div>
+    <button type="submit" class="btn">Verify</button>
+  </form>
+  <p class="form-footer">Lost your phone? <a href="/2fa/recovery">Use a recovery code</a></p>
+  {% include "auth/_cancel.html" %}
+</section>
+{% endblock %}

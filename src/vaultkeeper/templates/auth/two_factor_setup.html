@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Set up two-factor authentication{% endblock %}
+{% block content %}
+<section class="panel panel--medium">
+  <h1>Set up two-factor authentication</h1>
+  <p class="muted">
+    VaultKeeper always asks for a second factor. Scan the QR code with an authenticator app
+    (for example Google Authenticator, Microsoft Authenticator, Aegis or 2FAS), then type the
+    6-digit code it shows.
+  </p>
+  <div class="setup">
+    <img class="setup__qr" src="{{ qr }}" alt="QR code to add VaultKeeper to your authenticator app"
+         width="220" height="220">
+    <div class="setup__steps">
+      <p><strong>Cannot scan?</strong> Enter this key manually (time-based, 6 digits, 30 seconds):</p>
+      <p class="secret mono" id="totp-seed">{{ seed }}</p>
+      <form method="post" action="/2fa/setup" class="form">
+        {% include "auth/_csrf.html" %}
+        <div class="field">
+          <label for="code">Code from the app</label>
+          <input id="code" name="code" type="text" inputmode="numeric" pattern="[0-9 ]{6,7}"
+                 autocomplete="one-time-code" maxlength="7" class="code-input" required autofocus>
+        </div>
+        <button type="submit" class="btn">Activate</button>
+      </form>
+    </div>
+  </div>
+  {% include "auth/_cancel.html" %}
+</section>
+{% endblock %}

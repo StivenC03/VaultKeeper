@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Vault{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>Your vault</h1>
+  <p class="muted">Signed in as <strong>{{ session.username }}</strong>.</p>
+  <p>The encrypted vault is being built: entries will appear here.</p>
+</section>
+{% endblock %}

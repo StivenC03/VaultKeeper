@@ -11,6 +11,7 @@ from __future__ import annotations
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from datetime import timedelta
 from functools import partial
 from pathlib import Path
 
@@ -19,7 +20,12 @@ from fastapi.responses import RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from vaultkeeper.auth.data.repositories import SqlSessionStore, SqlWrappedKeyStore
+from vaultkeeper.auth.web import routes as auth_routes
 from vaultkeeper.core.config import Settings
+from vaultkeeper.core.crypto.envelope import KeyManager
+from vaultkeeper.core.crypto.hashing import Argon2idHasher
+from vaultkeeper.core.crypto.totp import PyOtpVerifier
 from vaultkeeper.core.db import make_engine, make_session_factory
 from vaultkeeper.core.events.wiring import SubscriberFactory
 from vaultkeeper.core.security.builder import ChainConfig, HandlerFactory, SecurityChainBuilder
@@ -41,9 +47,10 @@ from vaultkeeper.core.security.pipeline import (
     SecurityStop,
 )
 from vaultkeeper.core.security.ratelimit import RateLimiter, SqlRateLimiter
-from vaultkeeper.core.security.sessions import SessionInfo, SessionStore
+from vaultkeeper.core.security.sessions import SessionStore
 from vaultkeeper.core.web import public
 from vaultkeeper.core.web.templating import render
+from vaultkeeper.vault.web import routes as vault_routes
 
 log = logging.getLogger("vaultkeeper")
 
@@ -85,13 +92,6 @@ CHAIN_CONFIG: ChainConfig = {
 }
 
 
-class _NoSessions:
-    """Placeholder until the auth feature provides the SQL session store."""
-
-    def load(self, token: str) -> SessionInfo | None:
-        return None
-
-
 def handler_registry(
     limiter: RateLimiter, sessions: SessionStore, csrf: CsrfProtector
 ) -> dict[str, HandlerFactory]:
@@ -125,8 +125,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     csrf = CsrfProtector(settings.secrets.pepper)
     limiter = SqlRateLimiter(session_factory)
-    sessions: SessionStore = _NoSessions()
+    sessions: SessionStore = SqlSessionStore(
+        session_factory, idle_timeout=timedelta(minutes=settings.session_idle_minutes)
+    )
     subscriber_factories: list[SubscriberFactory] = []
+    kek_ring = settings.secrets.kek_ring
 
     builder = SecurityChainBuilder(handler_registry(limiter, sessions, csrf), CHAIN_CONFIG)
 
@@ -136,10 +139,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.csrf = csrf
     app.state.security_chains = builder.build_all()
     app.state.subscriber_factories = subscriber_factories
+    # Strategies and adapters, chosen here by configuration (defer binding).
+    app.state.password_hasher = Argon2idHasher(
+        settings.secrets.pepper, max_concurrent=settings.hashing_workers
+    )
+    app.state.totp_verifier = PyOtpVerifier()
+    app.state.key_manager_factory = lambda db: KeyManager(kek_ring, SqlWrappedKeyStore(db))
 
     app.middleware("http")(security_middleware(csrf, settings.cookie_secure))
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
     app.include_router(public.router)
+    app.include_router(auth_routes.public)
+    app.include_router(auth_routes.second_factor)
+    app.include_router(vault_routes.router)
 
     _register_error_handlers(app)
     return app

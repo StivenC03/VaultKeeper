@@ -8,6 +8,7 @@ from starlette.requests import Request
 from starlette.responses import Response
 
 from vaultkeeper.core.security.csrf import CSRF_COOKIE, CsrfProtector
+from vaultkeeper.core.security.sessions import SESSION_COOKIE
 
 SECURITY_HEADERS = {
     # Strict CSP: no inline scripts or styles, nothing loaded from other origins.
@@ -58,3 +59,31 @@ def set_csrf_cookie(response: Response, seed: str, secure: bool) -> None:
     response.set_cookie(
         CSRF_COOKIE, seed, httponly=True, secure=secure, samesite="strict", path="/"
     )
+
+
+def set_session_cookie(response: Response, token: str, secure: bool, max_age: int) -> None:
+    response.set_cookie(
+        SESSION_COOKIE,
+        token,
+        max_age=max_age,
+        httponly=True,
+        secure=secure,
+        samesite="strict",
+        path="/",
+    )
+
+
+def clear_session_cookie(response: Response, secure: bool) -> None:
+    response.delete_cookie(
+        SESSION_COOKIE, path="/", secure=secure, httponly=True, samesite="strict"
+    )
+
+
+def rotate_csrf_seed(
+    request: Request, response: Response, protector: CsrfProtector, secure: bool
+) -> None:
+    """New CSRF seed when the authentication state changes (prevents fixation)."""
+    seed = protector.new_seed()
+    request.state.csrf_seed = seed
+    request.state.csrf_seed_rotated = True
+    set_csrf_cookie(response, seed, secure)

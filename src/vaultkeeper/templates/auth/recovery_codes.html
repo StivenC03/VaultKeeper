@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Recovery codes{% endblock %}
+{% block content %}
+<section class="panel panel--medium">
+  <h1>Save your recovery codes</h1>
+  <div class="alert alert--warning" role="alert">
+    These codes are shown <strong>only once</strong>. Each one can replace the authenticator app
+    a single time, for example if you lose your phone. Store them somewhere safe and offline.
+  </div>
+  <ol class="codes mono" id="recovery-codes">
+    {% for code in codes %}<li>{{ code }}</li>{% endfor %}
+  </ol>
+  <div class="actions actions--left">
+    <button type="button" class="btn btn--ghost" data-copy-from="recovery-codes">Copy codes</button>
+    <a class="btn" href="{{ home }}">I have saved them, continue</a>
+  </div>
+</section>
+{% endblock %}

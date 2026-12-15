@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<section class="panel panel--narrow">
+  <h1>Create your vault</h1>
+  <form method="post" action="/register" class="form">
+    {% include "auth/_csrf.html" %}
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" value="{{ username | default('') }}"
+             autocomplete="username" autocapitalize="none" spellcheck="false"
+             minlength="3" maxlength="32" required autofocus>
+      <span class="hint">3-32 characters: letters, digits, dot, dash or underscore.</span>
+    </div>
+    <div class="field">
+      <label for="password">Master password</label>
+      <div class="input-row">
+        <input id="password" name="password" type="password" autocomplete="new-password"
+               minlength="{{ min_length }}" maxlength="128" required>
+        <button type="button" class="btn btn--ghost btn--small" data-toggle-password="password">Show</button>
+      </div>
+      <span class="hint">
+        At least {{ min_length }} characters. A short sentence is easy to remember and hard to guess.
+        It cannot be recovered: if you forget it, your vault is lost.
+      </span>
+    </div>
+    <div class="field">
+      <label for="confirmation">Repeat the master password</label>
+      <input id="confirmation" name="confirmation" type="password" autocomplete="new-password"
+             minlength="{{ min_length }}" maxlength="128" required>
+    </div>
+    <button type="submit" class="btn">Create account</button>
+  </form>
+  <p class="form-footer">Already registered? <a href="/login">Log in</a></p>
+</section>
+{% endblock %}

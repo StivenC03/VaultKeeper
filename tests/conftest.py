@@ -11,6 +11,8 @@ from starlette.requests import Request
 
 from vaultkeeper.app import create_app
 from vaultkeeper.core.config import Secrets, Settings
+from vaultkeeper.core.crypto.hashing import FastTestHasher
+from vaultkeeper.core.crypto.totp import PyOtpVerifier
 from vaultkeeper.models import metadata
 
 
@@ -23,10 +25,31 @@ def settings() -> Settings:
     )
 
 
+class FakeClock:
+    """Controllable time for TOTP codes (each test moves it forward explicitly)."""
+
+    def __init__(self, start: float = 1_800_000_000.0) -> None:
+        self.now = start
+
+    def __call__(self) -> float:
+        return self.now
+
+    def advance(self, seconds: float = 30) -> None:
+        self.now += seconds
+
+
 @pytest.fixture
-def app(settings: Settings) -> FastAPI:
+def totp_clock() -> FakeClock:
+    return FakeClock()
+
+
+@pytest.fixture
+def app(settings: Settings, totp_clock: FakeClock) -> FastAPI:
     application = create_app(settings)
     metadata.create_all(application.state.engine)
+    # Argon2id with 64 MiB per hash is right in production but too slow for tests.
+    application.state.password_hasher = FastTestHasher()
+    application.state.totp_verifier = PyOtpVerifier(clock=totp_clock)
     return application
 
 

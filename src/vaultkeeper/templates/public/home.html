@@ -7,7 +7,14 @@
     VaultKeeper keeps your credentials in an encrypted vault, protected by your master
     password and a second factor from your authenticator app.
   </p>
-  {% block hero_actions %}{% endblock %}
+  <div class="actions">
+    {% if signed_in %}
+      <a class="btn" href="/vault">Open your vault</a>
+    {% else %}
+      <a class="btn" href="/register">Create your vault</a>
+      <a class="btn btn--ghost" href="/login">Log in</a>
+    {% endif %}
+  </div>
 </section>
 
 <section class="features">

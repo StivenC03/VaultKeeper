@@ -27,6 +27,13 @@ Open <https://localhost:8443>. The certificate is self-signed for `localhost`, s
 | `docker compose down` | stop, keeping the data |
 | `docker compose down -v` | stop and delete the database volume |
 
+### First use
+
+1. **Create account**: choose a username and a master password (at least 12 characters, not a common one). It cannot be recovered.
+2. **Set up two-factor authentication**: scan the QR code with an authenticator app (Google Authenticator, Microsoft Authenticator, Aegis, 2FAS...) and type the 6-digit code.
+3. **Save the ten recovery codes**: they are shown only once. Each one replaces the authenticator a single time and then asks you to set up a new one.
+4. From then on, logging in needs the master password **and** the code from the app.
+
 ### Deployment
 
 | Service | Image | Role |
