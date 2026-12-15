@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Recovery code{% endblock %}
+{% block content %}
+<section class="panel panel--narrow">
+  <h1>Use a recovery code</h1>
+  <p class="muted">
+    Enter one of the recovery codes you saved when you activated two-factor authentication.
+    The code works only once, and you will set up a new authenticator app right after.
+  </p>
+  <form method="post" action="/2fa/recovery" class="form">
+    {% include "auth/_csrf.html" %}
+    <div class="field">
+      <label for="code">Recovery code</label>
+      <input id="code" name="code" type="text" autocomplete="off" autocapitalize="none"
+             spellcheck="false" maxlength="20" placeholder="xxxxx-xxxxx" class="mono" required autofocus>
+    </div>
+    <button type="submit" class="btn">Continue</button>
+  </form>
+  <p class="form-footer"><a href="/2fa">Back to the authenticator code</a></p>
+  {% include "auth/_cancel.html" %}
+</section>
+{% endblock %}

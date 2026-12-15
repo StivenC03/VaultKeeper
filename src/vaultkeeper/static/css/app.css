@@ -59,6 +59,7 @@ code, .mono { font-family: var(--mono); }
   font: inherit; font-weight: 600; font-size: .95rem;
   padding: 9px 16px; border-radius: 8px; border: 1px solid var(--primary);
   background: var(--primary); color: #fff; text-decoration: none; cursor: pointer;
+  transition: background-color .12s ease, border-color .12s ease;
 }
 .btn:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
 .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
@@ -97,6 +98,25 @@ input[type="number"], select, textarea {
 }
 textarea { min-height: 96px; resize: vertical; }
 .checkbox { display: flex; gap: 8px; align-items: center; font-weight: 400; }
+
+.input-row { display: flex; gap: 8px; align-items: center; }
+.input-row input { flex: 1; }
+.code-input { font-family: var(--mono); font-size: 1.3rem; letter-spacing: .3em; max-width: 12ch; }
+.form-footer { margin: 16px 0 0; color: var(--muted); font-size: .92rem; }
+.link-button { background: none; border: 0; padding: 0; font: inherit; color: var(--primary);
+               text-decoration: underline; cursor: pointer; }
+.muted { color: var(--muted); }
+
+/* ---------- 2FA setup and recovery codes ---------- */
+.setup { display: flex; gap: 28px; align-items: flex-start; flex-wrap: wrap; margin-top: 8px; }
+.setup__qr { border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+.setup__steps { flex: 1; min-width: 240px; }
+.secret { background: var(--bg); border: 1px dashed var(--border); border-radius: 8px;
+          padding: 10px 12px; word-break: break-all; }
+.codes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px;
+         background: var(--bg); border-radius: 8px; padding: 16px 16px 16px 40px; font-size: 1.05rem; }
+.actions--left { justify-content: flex-start; margin-top: 16px; }
+.nav__user { color: var(--muted); font-size: .9rem; padding: 0 6px; }
 
 /* ---------- alerts ---------- */
 .alert { padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; border: 1px solid; }

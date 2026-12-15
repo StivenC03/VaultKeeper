@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<section class="panel panel--narrow">
+  <h1>Log in</h1>
+  <p class="muted">Step 1 of 2: your master password. Then the code from your authenticator app.</p>
+  <form method="post" action="/login" class="form" autocomplete="on">
+    {% include "auth/_csrf.html" %}
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" value="{{ username | default('') }}"
+             autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+    </div>
+    <div class="field">
+      <label for="password">Master password</label>
+      <div class="input-row">
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="button" class="btn btn--ghost btn--small" data-toggle-password="password">Show</button>
+      </div>
+    </div>
+    <button type="submit" class="btn">Continue</button>
+  </form>
+  <p class="form-footer">No account yet? <a href="/register">Create one</a></p>
+</section>
+{% endblock %}
