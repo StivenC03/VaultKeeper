@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ entry.title }}{% endblock %}
+{% block content %}
+<p><a href="/vault">&larr; Back to the vault</a></p>
+<section class="panel panel--medium">
+  <div class="page-head">
+    <h1>{{ entry.title }}</h1>
+    <a class="btn btn--ghost btn--small" href="/vault/{{ entry.id }}/edit">Edit</a>
+  </div>
+  <dl class="details">
+    <dt>Address</dt>
+    <dd>{% if entry.url %}<a href="{{ entry.url }}" rel="noopener noreferrer" target="_blank">{{ entry.url }}</a>{% else %}<span class="muted">-</span>{% endif %}</dd>
+
+    <dt>Username</dt>
+    <dd>
+      {% if entry.username %}
+      <div class="input-row">
+        <input id="entry-username" type="text" value="{{ entry.username }}" readonly>
+        <button type="button" class="btn btn--ghost btn--small" data-copy-from="entry-username">Copy</button>
+      </div>
+      {% else %}<span class="muted">-</span>{% endif %}
+    </dd>
+
+    <dt>Password</dt>
+    <dd>
+      {% if entry.password %}
+      <div class="input-row">
+        <input id="entry-password" type="password" value="{{ entry.password }}" readonly class="mono">
+        <button type="button" class="btn btn--ghost btn--small" data-toggle-password="entry-password">Show</button>
+        <button type="button" class="btn btn--ghost btn--small" data-copy-from="entry-password">Copy</button>
+      </div>
+      {% else %}<span class="muted">-</span>{% endif %}
+    </dd>
+
+    <dt>Tags</dt>
+    <dd>{% for t in entry.tag_list %}<span class="tag">{{ t }}</span>{% else %}<span class="muted">-</span>{% endfor %}</dd>
+
+    <dt>Notes</dt>
+    <dd class="notes">{% if entry.notes %}{{ entry.notes }}{% else %}<span class="muted">-</span>{% endif %}</dd>
+  </dl>
+  <p class="muted small">Created {{ entry.created_at.strftime('%d/%m/%Y %H:%M') }} UTC ·
+     updated {{ entry.updated_at.strftime('%d/%m/%Y %H:%M') }} UTC</p>
+  <form method="post" action="/vault/{{ entry.id }}/delete" class="danger-zone"
+        data-confirm="Delete this entry? This cannot be undone.">
+    <input type="hidden" name="{{ csrf_field }}" value="{{ csrf_token }}">
+    <button type="submit" class="btn btn--danger btn--small">Delete entry</button>
+  </form>
+</section>
+{% endblock %}

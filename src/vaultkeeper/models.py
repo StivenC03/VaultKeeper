@@ -7,5 +7,6 @@ from vaultkeeper.audit.data import models as audit_models  # noqa: F401  (audit_
 from vaultkeeper.auth.data import models as auth_models  # noqa: F401  (users, sessions, ...)
 from vaultkeeper.core.db import Base
 from vaultkeeper.core.security import ratelimit  # noqa: F401  (rate_limit_counters)
+from vaultkeeper.vault.data import models as vault_models  # noqa: F401  (vault_entries)
 
 metadata = Base.metadata
