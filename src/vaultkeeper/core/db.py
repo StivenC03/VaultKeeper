@@ -7,6 +7,7 @@ per use case (Service Layer pattern), so routers never commit by themselves.
 from __future__ import annotations
 
 from collections.abc import Iterator
+from datetime import UTC, datetime
 
 from fastapi import Request
 from sqlalchemy import MetaData, create_engine
@@ -50,3 +51,10 @@ def get_db(request: Request) -> Iterator[Session]:
         yield db
     finally:
         db.close()
+
+
+def as_utc(value: datetime | None) -> datetime | None:
+    """SQLite returns naive datetimes: treat them as UTC (PostgreSQL keeps the zone)."""
+    if value is None or value.tzinfo is not None:
+        return value
+    return value.replace(tzinfo=UTC)

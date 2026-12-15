@@ -47,7 +47,7 @@ filterwarnings = ["error::DeprecationWarning:vaultkeeper.*"]
 [tool.coverage.run]
 source = ["vaultkeeper"]
 branch = true
-omit = ["*/cli.py"]
+omit = []
 
 [tool.coverage.report]
 show_missing = true

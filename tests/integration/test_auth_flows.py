@@ -99,7 +99,7 @@ def test_enrolment_issues_ten_recovery_codes_and_rotates_the_session(
     assert len(set(codes)) == 10
     assert client.cookies[SESSION_COOKIE] != half_session  # no session fixation
     assert client.get("/vault").status_code == 200
-    assert events.names[-1] == "TwoFactorEnrolled"
+    assert events.names[-2:] == ["TwoFactorEnrolled", "LoginSucceeded"]
 
 
 def test_enrolment_refuses_a_wrong_code(client: TestClient):

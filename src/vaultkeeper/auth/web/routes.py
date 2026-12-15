@@ -11,6 +11,7 @@ from fastapi.responses import RedirectResponse, Response
 
 from vaultkeeper.auth.domain.policies import MIN_PASSWORD_LENGTH, PolicyViolation
 from vaultkeeper.auth.services import AuthService, TwoFactorService
+from vaultkeeper.auth.services.auth_service import LOCKED_ERROR
 from vaultkeeper.auth.web.dependencies import get_auth_service, get_two_factor_service
 from vaultkeeper.core.config import Settings
 from vaultkeeper.core.security.context import RequestContext
@@ -144,8 +145,12 @@ def two_factor(
     if not two_factor_service.verify(
         session.user_id, code, ip=ctx.client_ip, user_agent=ctx.user_agent
     ):
-        context = {"messages": _error("The code is not valid. Check your authenticator app.")}
-        return render(request, "auth/two_factor.html", context, status_code=401)
+        text = (
+            LOCKED_ERROR
+            if two_factor_service.account_locked(session.user_id)
+            else "The code is not valid. Check your authenticator app."
+        )
+        return render(request, "auth/two_factor.html", {"messages": _error(text)}, 401)
     token = auth.complete_second_factor(
         session.session_id, ip=ctx.client_ip, user_agent=ctx.user_agent
     )
@@ -247,7 +252,12 @@ def recovery(
     if not service.use_recovery_code(
         session.user_id, session.session_id, code, ip=ctx.client_ip, user_agent=ctx.user_agent
     ):
-        context = {"messages": _error("The recovery code is not valid or was already used.")}
+        text = (
+            LOCKED_ERROR
+            if service.account_locked(session.user_id)
+            else "The recovery code is not valid or was already used."
+        )
+        context = {"messages": _error(text)}
         return render(request, "auth/recovery.html", context, status_code=401)
     # A recovery code replaces the TOTP once: a new authenticator must be enrolled now.
     return _redirect("/2fa/setup")

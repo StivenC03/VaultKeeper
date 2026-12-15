@@ -19,6 +19,7 @@ from vaultkeeper.auth.data.repositories import (
     RecoveryCodeRepository,
     SessionRepository,
     UserRepository,
+    utc,
 )
 from vaultkeeper.auth.domain.policies import (
     PolicyViolation,
@@ -91,6 +92,10 @@ class TwoFactorService:
         user.totp_last_step = step
         return True
 
+    def is_locked(self, user: UserRow) -> bool:
+        until = utc(user.locked_until)
+        return until is not None and until > self._clock()
+
     def _failed(self, user: UserRow, reason: str, ip: str, user_agent: str) -> None:
         self._bus.publish(
             LoginFailed(
@@ -142,6 +147,10 @@ class TwoFactorService:
     # ------------------------------------------------------------ login
     def verify(self, user_id: UUID, code: str, *, ip: str, user_agent: str) -> bool:
         user = self._user(user_id)
+        if self.is_locked(user):
+            self._failed(user, "account locked", ip, user_agent)
+            self._db.commit()
+            return False
         ok = user.totp_enrolled and self._accept(user, code)
         if not ok:
             self._failed(user, "wrong TOTP code", ip, user_agent)
@@ -153,6 +162,10 @@ class TwoFactorService:
     ) -> bool:
         """FR-03: a recovery code replaces the TOTP once and forces re-enrolment."""
         user = self._user(user_id)
+        if self.is_locked(user):
+            self._failed(user, "account locked", ip, user_agent)
+            self._db.commit()
+            return False
         row = self._codes.find_unused(user.id, self._code_hash(code))
         # Allowed also while a previous recovery is pending (the user lost that session).
         if row is None or not (user.totp_enrolled or user.recovery_pending):
@@ -174,6 +187,9 @@ class TwoFactorService:
         )
         self._db.commit()
         return True
+
+    def account_locked(self, user_id: UUID) -> bool:
+        return self.is_locked(self._user(user_id))
 
     def recovery_codes_left(self, user_id: UUID) -> int:
         return self._codes.count_unused(user_id)
