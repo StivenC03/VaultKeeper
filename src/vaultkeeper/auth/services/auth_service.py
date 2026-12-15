@@ -30,6 +30,7 @@ from vaultkeeper.core.events.bus import SecurityEventBus
 from vaultkeeper.core.events.events import (
     LoggedOut,
     LoginFailed,
+    LoginSucceeded,
     UserRegistered,
 )
 
@@ -199,6 +200,7 @@ class AuthService:
             raise PolicyViolation("The session has expired. Please log in again.")
         user_id = old.user_id
         self._sessions.delete(session_id)
+        self._bus.publish(LoginSucceeded(user_id=user_id, ip=ip, user_agent=user_agent))
         token = self._start_session(
             user_id,
             second_factor_ok=True,
@@ -213,3 +215,19 @@ class AuthService:
         self._sessions.delete(session_id)
         self._bus.publish(LoggedOut(user_id=user_id, ip=ip, user_agent=user_agent))
         self._db.commit()
+
+
+class AccountLocker:
+    """Lets the lockout policy (audit feature) lock an account through a service.
+
+    The audit feature never touches the users table directly (module view, rule iii).
+    """
+
+    def __init__(self, db: Session) -> None:
+        self._users = UserRepository(db)
+
+    def lock(self, user_id: UUID, until: datetime) -> None:
+        user = self._users.get(user_id)
+        if user is not None:
+            current = utc(user.locked_until)
+            user.locked_until = until if current is None or until > current else current

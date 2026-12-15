@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Security log{% endblock %}
+{% block content %}
+<h1>Security log</h1>
+<p class="muted">Every login, failure, lockout and access to your vault entries is recorded here.
+  The log is tamper-evident: each record is chained to the previous one with an HMAC.</p>
+
+{% if notifications %}
+<section class="panel notifications">
+  <div class="notifications__head">
+    <h2>New notifications</h2>
+    <form method="post" action="/notifications/dismiss" class="inline">
+      <input type="hidden" name="{{ csrf_field }}" value="{{ csrf_token }}">
+      <button type="submit" class="btn btn--ghost btn--small">Mark all as read</button>
+    </form>
+  </div>
+  <ul class="plain-list">
+    {% for n in notifications %}
+    <li class="alert alert--{{ 'warning' if n.level == 'warning' else 'info' }}">
+      <time datetime="{{ n.created_at.isoformat() }}">{{ n.created_at.strftime('%d/%m/%Y %H:%M') }}</time>
+      · {{ n.message }}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section class="panel table-panel">
+  {% if log.lines %}
+  <table class="table">
+    <thead>
+      <tr><th>When (UTC)</th><th>Event</th><th>Details</th><th>IP address</th><th>Device</th></tr>
+    </thead>
+    <tbody>
+      {% for line in log.lines %}
+      <tr{% if line.warning %} class="row--warning"{% endif %}>
+        <td class="nowrap">{{ line.occurred_at.strftime('%d/%m/%Y %H:%M:%S') }}</td>
+        <td>{{ line.description }}</td>
+        <td class="muted">{% for k, v in line.details.items() %}{{ k | replace('_', ' ') }}: {{ v }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+        <td class="mono">{{ line.ip }}</td>
+        <td class="muted truncate" title="{{ line.user_agent }}">{{ line.user_agent }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">No events yet.</p>
+  {% endif %}
+</section>
+
+{% if log.pages > 1 %}
+<nav class="pager" aria-label="Pages">
+  {% if log.page > 1 %}<a class="btn btn--ghost btn--small" href="/log?page={{ log.page - 1 }}">Newer</a>{% endif %}
+  <span class="muted">Page {{ log.page }} of {{ log.pages }}</span>
+  {% if log.page < log.pages %}<a class="btn btn--ghost btn--small" href="/log?page={{ log.page + 1 }}">Older</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

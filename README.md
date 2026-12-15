@@ -24,6 +24,7 @@ Open <https://localhost:8443>. The certificate is self-signed for `localhost`, s
 | `docker compose ps` | state of the containers (both should be *healthy*) |
 | `docker compose logs -f app` | application logs |
 | `docker compose exec app vaultkeeper --help` | operator command-line interface |
+| `docker compose exec app vaultkeeper verify-log` | verify the integrity of the hash-chained audit log |
 | `docker compose down` | stop, keeping the data |
 | `docker compose down -v` | stop and delete the database volume |
 
@@ -33,6 +34,7 @@ Open <https://localhost:8443>. The certificate is self-signed for `localhost`, s
 2. **Set up two-factor authentication**: scan the QR code with an authenticator app (Google Authenticator, Microsoft Authenticator, Aegis, 2FAS...) and type the 6-digit code.
 3. **Save the ten recovery codes**: they are shown only once. Each one replaces the authenticator a single time and then asks you to set up a new one.
 4. From then on, logging in needs the master password **and** the code from the app.
+5. **Security log** (menu): every login, failure, lockout and vault access of your account, with in-app notifications. After 10 different wrong passwords in 15 minutes the account is locked for 5, then 10, then at most 15 minutes.
 
 ### Deployment
 

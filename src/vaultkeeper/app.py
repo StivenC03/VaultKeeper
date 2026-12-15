@@ -18,15 +18,26 @@ from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.responses import RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from vaultkeeper.audit.data.repositories import (
+    AuditRepository,
+    FailedLoginRepository,
+    NotificationRepository,
+)
+from vaultkeeper.audit.services import AuditLogger, LockoutPolicy, LoginNotifier
+from vaultkeeper.audit.web import routes as audit_routes
 from vaultkeeper.auth.data.repositories import SqlSessionStore, SqlWrappedKeyStore
+from vaultkeeper.auth.services import AccountLocker
 from vaultkeeper.auth.web import routes as auth_routes
 from vaultkeeper.core.config import Settings
 from vaultkeeper.core.crypto.envelope import KeyManager
 from vaultkeeper.core.crypto.hashing import Argon2idHasher
 from vaultkeeper.core.crypto.totp import PyOtpVerifier
 from vaultkeeper.core.db import make_engine, make_session_factory
+from vaultkeeper.core.events.bus import SecurityEventBus
+from vaultkeeper.core.events.events import LoginFailed, LoginSucceeded, SecurityEvent
 from vaultkeeper.core.events.wiring import SubscriberFactory
 from vaultkeeper.core.security.builder import ChainConfig, HandlerFactory, SecurityChainBuilder
 from vaultkeeper.core.security.csrf import CsrfProtector
@@ -105,6 +116,26 @@ def handler_registry(
     }
 
 
+def audit_subscribers(audit_mac_key: bytes) -> SubscriberFactory:
+    """Subscribes the audit feature on each request's bus (Observer wiring).
+
+    The audit logger is registered first, so it records every event, including
+    the AccountLocked published by the lockout policy, in the order they happen.
+    """
+
+    def subscribe(db: Session, bus: SecurityEventBus) -> None:
+        records = AuditRepository(db)
+        bus.subscribe(SecurityEvent, AuditLogger(records, audit_mac_key))
+        lockout = LockoutPolicy(FailedLoginRepository(db), records, bus, AccountLocker(db).lock)
+        bus.subscribe(LoginFailed, lockout)
+        bus.subscribe(LoginSucceeded, lockout)
+        notifier = LoginNotifier(NotificationRepository(db))
+        for event_type in LoginNotifier.event_types():
+            bus.subscribe(event_type, notifier)
+
+    return subscribe
+
+
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings.from_env()
     engine = make_engine(settings.database_url)
@@ -128,7 +159,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     sessions: SessionStore = SqlSessionStore(
         session_factory, idle_timeout=timedelta(minutes=settings.session_idle_minutes)
     )
-    subscriber_factories: list[SubscriberFactory] = []
+    subscriber_factories: list[SubscriberFactory] = [
+        audit_subscribers(settings.secrets.audit_mac_key)
+    ]
     kek_ring = settings.secrets.kek_ring
 
     builder = SecurityChainBuilder(handler_registry(limiter, sessions, csrf), CHAIN_CONFIG)
@@ -152,6 +185,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(auth_routes.public)
     app.include_router(auth_routes.second_factor)
     app.include_router(vault_routes.router)
+    app.include_router(audit_routes.router)
 
     _register_error_handlers(app)
     return app
