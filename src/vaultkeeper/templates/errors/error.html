@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ error_title }}{% endblock %}
+{% block content %}
+<section class="panel panel--narrow error">
+  <p class="error__code">{{ status }}</p>
+  <h1>{{ error_title }}</h1>
+  <p>{{ error_text }}</p>
+  <p><a class="btn" href="/">Back to the home page</a></p>
+</section>
+{% endblock %}

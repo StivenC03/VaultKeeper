@@ -1,0 +1,85 @@
+# VaultKeeper deployment (AD, Figure 7): two long-running containers, app and db.
+# Usage:
+#   bash scripts/init_secrets.sh      # once: generates the secrets in ./secrets
+#   docker compose up --build -d      # then open https://localhost:8443
+name: vaultkeeper
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: vaultkeeper
+      POSTGRES_USER: vaultkeeper_owner
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_owner_password
+    secrets: [db_owner_password, db_app_password]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/db/init:/docker-entrypoint-initdb.d:ro
+    networks: [backend]          # internal network only: never published
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vaultkeeper_owner -d vaultkeeper"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # One-shot job: applies the migrations with the owner role, then exits.
+  migrate:
+    build: .
+    image: vaultkeeper-app:latest
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      DB_HOST: db
+      DB_USER: vaultkeeper_owner
+      DB_PASSWORD_FILE: /run/secrets/db_owner_password
+    secrets: [db_owner_password]
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [backend]
+    read_only: true
+    restart: "no"
+
+  app:
+    build: .
+    image: vaultkeeper-app:latest
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_USER: vaultkeeper_app      # least-privilege role (cannot alter the audit log)
+      DB_PASSWORD_FILE: /run/secrets/db_app_password
+    secrets: [db_app_password, kek_ring, audit_mac_key, pepper, tls_cert, tls_key]
+    ports:
+      - "8443:8443"                 # the only published port (HTTPS)
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks: [backend, frontend]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+networks:
+  backend:
+    internal: true
+  frontend: {}
+
+volumes:
+  pgdata:
+
+secrets:
+  db_owner_password:
+    file: ./secrets/db_owner_password
+  db_app_password:
+    file: ./secrets/db_app_password
+  kek_ring:
+    file: ./secrets/kek_ring
+  audit_mac_key:
+    file: ./secrets/audit_mac_key
+  pepper:
+    file: ./secrets/pepper
+  tls_cert:
+    file: ./secrets/tls_cert
+  tls_key:
+    file: ./secrets/tls_key
