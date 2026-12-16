@@ -12,7 +12,7 @@ from fastapi.responses import RedirectResponse, Response
 from vaultkeeper.auth.domain.policies import MIN_PASSWORD_LENGTH, PolicyViolation
 from vaultkeeper.auth.services import AuthService, TwoFactorService
 from vaultkeeper.auth.services.auth_service import LOCKED_ERROR
-from vaultkeeper.auth.web.dependencies import get_auth_service, get_two_factor_service
+from vaultkeeper.auth.services.factories import get_auth_service, get_two_factor_service
 from vaultkeeper.core.config import Settings
 from vaultkeeper.core.security.context import RequestContext
 from vaultkeeper.core.security.headers import (

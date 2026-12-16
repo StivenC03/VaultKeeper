@@ -23,7 +23,7 @@
           <a href="/vault" {% if path.startswith('/vault') %}aria-current="page"{% endif %}>Vault</a>
           <a href="/generator" {% if path == '/generator' %}aria-current="page"{% endif %}>Generator</a>
           <a href="/log" {% if path == '/log' %}aria-current="page"{% endif %}>Security log</a>
-          <span class="nav__user">{{ session.username }}</span>
+          <a href="/account" class="nav__user" {% if path == '/account' %}aria-current="page"{% endif %}>{{ session.username }}</a>
           <form method="post" action="/logout" class="inline">
             <input type="hidden" name="{{ csrf_field }}" value="{{ csrf_token }}">
             <button type="submit" class="btn btn--ghost btn--small">Log out</button>

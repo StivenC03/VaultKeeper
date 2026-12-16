@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Account{% endblock %}
+{% block content %}
+<h1>Account</h1>
+
+<section class="panel">
+  <dl class="details">
+    <dt>Username</dt><dd class="plain">{{ account.username }}</dd>
+    <dt>Created</dt><dd class="plain">{{ account.created_at.strftime('%d/%m/%Y') }}</dd>
+    <dt>Master password</dt><dd class="plain">last changed {{ account.password_changed_at.strftime('%d/%m/%Y %H:%M') }} UTC</dd>
+    <dt>Two-factor</dt>
+    <dd class="plain">Active · {{ account.recovery_codes_left }} recovery code{{ '' if account.recovery_codes_left == 1 else 's' }} left
+      {% if account.recovery_codes_left < 3 %}<span class="tag tag--warning">few left</span>{% endif %}</dd>
+  </dl>
+</section>
+
+<section class="panel">
+  <h2>Change master password</h2>
+  <p class="muted">For your security you must confirm both factors again. Your other sessions will be ended.
+    Your vault stays readable: its keys do not depend on the master password.</p>
+  <form method="post" action="/account/password" class="form form--narrow" autocomplete="off">
+    <input type="hidden" name="{{ csrf_field }}" value="{{ csrf_token }}">
+    <div class="field">
+      <label for="current">Current master password</label>
+      <input id="current" name="current" type="password" autocomplete="current-password" required>
+    </div>
+    <div class="field">
+      <label for="new">New master password</label>
+      <input id="new" name="new" type="password" autocomplete="new-password" minlength="{{ min_length }}" maxlength="128" required>
+      <span class="hint">At least {{ min_length }} characters, not a common password.</span>
+    </div>
+    <div class="field">
+      <label for="confirmation">Repeat the new master password</label>
+      <input id="confirmation" name="confirmation" type="password" autocomplete="new-password" minlength="{{ min_length }}" maxlength="128" required>
+    </div>
+    <div class="field">
+      <label for="code">Code from the authenticator app</label>
+      <input id="code" name="code" type="text" inputmode="numeric" pattern="[0-9 ]{6,7}" maxlength="7"
+             autocomplete="one-time-code" class="code-input" required>
+    </div>
+    <div><button type="submit" class="btn">Change master password</button></div>
+  </form>
+</section>
+
+<section class="panel table-panel">
+  <div class="panel-head">
+    <h2>Active sessions</h2>
+    {% if account.sessions | length > 1 %}
+    <form method="post" action="/account/sessions/revoke-others" class="inline"
+          data-confirm="Log out all your other sessions?">
+      <input type="hidden" name="{{ csrf_field }}" value="{{ csrf_token }}">
+      <button type="submit" class="btn btn--ghost btn--small">Log out all other sessions</button>
+    </form>
+    {% endif %}
+  </div>
+  <table class="table">
+    <thead><tr><th>Started (UTC)</th><th>Last activity (UTC)</th><th>IP address</th><th>Device</th><th></th></tr></thead>
+    <tbody>
+      {% for s in account.sessions %}
+      <tr>
+        <td class="nowrap">{{ s.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+        <td class="nowrap">{{ s.last_seen_at.strftime('%d/%m/%Y %H:%M') }}</td>
+        <td class="mono">{{ s.ip }}</td>
+        <td class="muted truncate" title="{{ s.user_agent }}">{{ s.user_agent }}</td>
+        <td class="nowrap">
+          {% if s.current %}<span class="tag">this session</span>{% else %}
+          <form method="post" action="/account/sessions/{{ s.id }}/revoke" class="inline">
+            <input type="hidden" name="{{ csrf_field }}" value="{{ csrf_token }}">
+            <button type="submit" class="btn btn--ghost btn--small">Revoke</button>
+          </form>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

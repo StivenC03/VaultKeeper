@@ -21,6 +21,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from vaultkeeper.account.web import routes as account_routes
 from vaultkeeper.audit.data.repositories import (
     AuditRepository,
     FailedLoginRepository,
@@ -188,6 +189,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(vault_routes.router)
     app.include_router(audit_routes.router)
     app.include_router(generator_routes.router)
+    app.include_router(account_routes.router)
 
     _register_error_handlers(app)
     return app

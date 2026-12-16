@@ -1,4 +1,8 @@
-"""Builds the auth services for each request (Dependency Injection)."""
+"""Builds the auth services for each request (Dependency Injection).
+
+Part of the public interface of the auth feature: the account feature uses
+these factories too, without touching the internals of auth (module view, rule iii).
+"""
 
 from __future__ import annotations
 
@@ -25,6 +29,7 @@ def get_auth_service(
     settings: Settings = request.app.state.settings
     session_settings = SessionSettings(
         absolute_lifetime=timedelta(hours=settings.session_absolute_hours),
+        idle_timeout=timedelta(minutes=settings.session_idle_minutes),
         fingerprint_key=derive_key(settings.secrets.pepper, "vaultkeeper/failed-password/v1"),
     )
     return AuthService(db, request.app.state.password_hasher, bus, session_settings)

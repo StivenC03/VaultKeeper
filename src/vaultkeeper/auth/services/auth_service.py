@@ -31,6 +31,8 @@ from vaultkeeper.core.events.events import (
     LoggedOut,
     LoginFailed,
     LoginSucceeded,
+    MasterPasswordChanged,
+    SessionRevoked,
     UserRegistered,
 )
 
@@ -41,6 +43,7 @@ LOCKED_ERROR = "Too many failed attempts: the account is temporarily locked. Try
 @dataclass(frozen=True)
 class SessionSettings:
     absolute_lifetime: timedelta = timedelta(hours=12)
+    idle_timeout: timedelta = timedelta(minutes=15)
     #: Key used to fingerprint wrong passwords for the lockout policy.
     fingerprint_key: bytes = b""
 
@@ -52,6 +55,24 @@ class LoginResult:
     user_id: UUID | None = None
     totp_enrolled: bool = False
     error: str | None = None
+
+
+@dataclass(frozen=True)
+class AccountSummary:
+    username: str
+    created_at: datetime
+    password_changed_at: datetime
+    totp_enrolled: bool
+
+
+@dataclass(frozen=True)
+class SessionView:
+    id: UUID
+    created_at: datetime
+    last_seen_at: datetime
+    ip: str
+    user_agent: str
+    current: bool
 
 
 @cache
@@ -215,6 +236,121 @@ class AuthService:
         self._sessions.delete(session_id)
         self._bus.publish(LoggedOut(user_id=user_id, ip=ip, user_agent=user_agent))
         self._db.commit()
+
+    # ------------------------------------------------------------ account (FR-07, FR-10)
+    def _existing_user(self, user_id: UUID) -> UserRow:
+        user = self._users.get(user_id)
+        if user is None:
+            raise PolicyViolation("Unknown account.")
+        return user
+
+    def account_summary(self, user_id: UUID) -> AccountSummary:
+        user = self._existing_user(user_id)
+        return AccountSummary(
+            username=user.username,
+            created_at=utc(user.created_at) or user.created_at,
+            password_changed_at=utc(user.password_changed_at) or user.password_changed_at,
+            totp_enrolled=user.totp_enrolled,
+        )
+
+    def account_locked(self, user_id: UUID) -> bool:
+        return self.is_locked(self._existing_user(user_id))
+
+    def verify_current_password(
+        self, user_id: UUID, password: str, *, ip: str, user_agent: str
+    ) -> bool:
+        """Re-authentication for a critical operation; failures count for the lockout."""
+        user = self._existing_user(user_id)
+        if self.is_locked(user):
+            reason, ok = "account locked", False
+        else:
+            ok = self._hasher.verify(password, user.password_hash)
+            reason = "wrong current password"
+        if not ok:
+            self._bus.publish(
+                LoginFailed(
+                    user_id=user.id,
+                    username=user.username,
+                    reason=reason,
+                    password_fingerprint=self._fingerprint(user.id, password),
+                    ip=ip,
+                    user_agent=user_agent,
+                )
+            )
+        self._db.commit()
+        return ok
+
+    def change_password(
+        self,
+        user_id: UUID,
+        new_password: str,
+        confirmation: str,
+        *,
+        keep_session: UUID,
+        ip: str,
+        user_agent: str,
+    ) -> int:
+        """FR-07. Call only after the current password and the TOTP were verified.
+
+        Every other session of the user is ended. Vault keys do not depend on the
+        master password (server-side envelope encryption, ADR-0002), so nothing has
+        to be re-encrypted. Returns the number of sessions ended.
+        """
+        user = self._existing_user(user_id)
+        if new_password != confirmation:
+            raise PolicyViolation("The two new passwords do not match.")
+        check_master_password(new_password, user.username)
+        if self._hasher.verify(new_password, user.password_hash):
+            raise PolicyViolation("The new master password must be different from the current one.")
+        user.password_hash = self._hasher.hash(new_password)
+        user.password_changed_at = self._clock()
+        ended = self._sessions.delete_for_user(user.id, keep=keep_session)
+        self._bus.publish(MasterPasswordChanged(user_id=user.id, ip=ip, user_agent=user_agent))
+        self._db.commit()
+        return ended
+
+    def list_sessions(self, user_id: UUID, current: UUID) -> list[SessionView]:
+        now = self._clock()
+        views = []
+        for row in self._sessions.list_for_user(user_id):
+            last_seen, expires = utc(row.last_seen_at), utc(row.expires_at)
+            if last_seen is None or expires is None:
+                continue
+            if now >= expires or now - last_seen > self._settings.idle_timeout:
+                continue  # expired: removed at its next use
+            views.append(
+                SessionView(
+                    id=row.id,
+                    created_at=utc(row.created_at) or row.created_at,
+                    last_seen_at=last_seen,
+                    ip=row.ip,
+                    user_agent=row.user_agent,
+                    current=row.id == current,
+                )
+            )
+        return views
+
+    def revoke_session(self, user_id: UUID, session_id: UUID, *, ip: str, user_agent: str) -> bool:
+        """FR-10. A user can revoke only their own sessions."""
+        row = self._sessions.get(session_id)
+        if row is None or row.user_id != user_id:
+            return False
+        self._sessions.delete(session_id)
+        self._bus.publish(
+            SessionRevoked(user_id=user_id, session_id=session_id, ip=ip, user_agent=user_agent)
+        )
+        self._db.commit()
+        return True
+
+    def revoke_other_sessions(self, user_id: UUID, keep: UUID, *, ip: str, user_agent: str) -> int:
+        others = [s.id for s in self._sessions.list_for_user(user_id) if s.id != keep]
+        for session_id in others:
+            self._sessions.delete(session_id)
+            self._bus.publish(
+                SessionRevoked(user_id=user_id, session_id=session_id, ip=ip, user_agent=user_agent)
+            )
+        self._db.commit()
+        return len(others)
 
 
 class AccountLocker:
