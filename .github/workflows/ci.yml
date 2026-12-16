@@ -52,7 +52,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:17-alpine
+        image: public.ecr.aws/docker/library/postgres:17-alpine  # official image, ECR mirror
         env:
           POSTGRES_USER: vaultkeeper
           POSTGRES_PASSWORD: vaultkeeper

@@ -93,6 +93,14 @@ def new_entry_page(request: Request):
     return _form_page(request, action="/vault/new", heading="New entry", values=values)
 
 
+@router.post("/vault/new/from-generator")
+def new_entry_from_generator(request: Request, password: str = Form("", max_length=1000)):
+    """FR-05: open the new-entry form with the generated password (sent by POST,
+    so that it never appears in a URL, the browser history or a server log)."""
+    values = {name: "" for name in LIMITS} | {"password": password}
+    return _form_page(request, action="/vault/new", heading="New entry", values=values)
+
+
 @router.post("/vault/new")
 def create_entry(
     request: Request,

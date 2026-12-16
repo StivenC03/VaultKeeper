@@ -1,6 +1,9 @@
 # VaultKeeper application image (AD, Section 8.5).
+# Official Docker images, pulled from the Amazon ECR Public mirror of Docker Hub
+# (public.ecr.aws/docker/library): same images, without the Docker Hub pull limits
+# that make anonymous pulls on CI runners fail with "429 Too Many Requests".
 # Build stage: install the pinned dependencies and the package into a virtualenv.
-FROM python:3.12-slim AS build
+FROM public.ecr.aws/docker/library/python:3.12-slim AS build
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /build
 COPY requirements.txt ./
@@ -10,7 +13,7 @@ COPY src ./src
 RUN /opt/venv/bin/pip install --no-deps .
 
 # Runtime stage: only the virtualenv and the migrations, run as a non-root user.
-FROM python:3.12-slim
+FROM public.ecr.aws/docker/library/python:3.12-slim
 ENV PATH=/opt/venv/bin:$PATH \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1

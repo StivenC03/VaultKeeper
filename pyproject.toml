@@ -32,7 +32,7 @@ vaultkeeper = "vaultkeeper.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-vaultkeeper = ["templates/**/*.html", "static/**/*", "data/*.txt"]
+vaultkeeper = ["templates/**/*.html", "static/**/*", "generator/domain/data/*.txt"]
 
 # ---------------------------------------------------------------- tests
 [tool.pytest.ini_options]

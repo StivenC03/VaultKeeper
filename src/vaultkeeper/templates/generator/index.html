@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Password generator{% endblock %}
+{% block content %}
+<h1>Password generator</h1>
+
+{% if result %}
+<section class="panel generated">
+  <div class="input-row">
+    <input id="generated" type="text" value="{{ result.value }}" readonly class="mono generated__value"
+           aria-label="Generated password">
+    <button type="button" class="btn btn--ghost" data-copy-from="generated">Copy</button>
+  </div>
+
+  <div class="strength strength--{{ result.strength.level }}">
+    <div class="strength__bar"><span></span></div>
+    <p><strong>{{ result.strength.label }}</strong> · {{ result.strength.bits }} bits of entropy</p>
+  </div>
+  <p class="muted">{{ result.strength.explanation }}</p>
+  <table class="table table--compact">
+    <thead><tr><th>If an attacker tried...</th><th>Average time to find it</th></tr></thead>
+    <tbody>
+      {% for e in result.strength.estimates %}<tr><td>{{ e.scenario }}</td><td>{{ e.time }}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+
+  <div class="actions actions--left">
+    <form method="post" action="/vault/new/from-generator" class="inline">
+      <input type="hidden" name="{{ csrf_field }}" value="{{ csrf_token }}">
+      <input type="hidden" name="password" value="{{ result.value }}">
+      <button type="submit" class="btn">Save in a new entry</button>
+    </form>
+    <a class="btn btn--ghost" href="/generator?{{ request.url.query }}">Generate another</a>
+  </div>
+</section>
+{% endif %}
+
+<div class="tabs" role="tablist">
+  <a role="tab" href="/generator?kind=characters" {% if kind == 'characters' %}aria-selected="true" class="tab tab--active"{% else %}class="tab"{% endif %}>Random characters</a>
+  <a role="tab" href="/generator?kind=passphrase" {% if kind == 'passphrase' %}aria-selected="true" class="tab tab--active"{% else %}class="tab"{% endif %}>Passphrase</a>
+</div>
+
+<section class="panel">
+  <form method="get" action="/generator" class="form">
+    <input type="hidden" name="kind" value="{{ kind }}">
+    <input type="hidden" name="submitted" value="true">
+    {% if kind == 'characters' %}
+      <div class="field">
+        <label for="length">Length</label>
+        <input id="length" name="length" type="number" min="8" max="128" value="{{ characters.length }}">
+      </div>
+      <fieldset class="checks">
+        <legend>Characters</legend>
+        <label class="checkbox"><input type="checkbox" name="lowercase" value="true" {% if characters.lowercase %}checked{% endif %}> Lowercase (a-z)</label>
+        <label class="checkbox"><input type="checkbox" name="uppercase" value="true" {% if characters.uppercase %}checked{% endif %}> Uppercase (A-Z)</label>
+        <label class="checkbox"><input type="checkbox" name="digits" value="true" {% if characters.digits %}checked{% endif %}> Digits (0-9)</label>
+        <label class="checkbox"><input type="checkbox" name="symbols" value="true" {% if characters.symbols %}checked{% endif %}> Symbols (!#$%...)</label>
+        <label class="checkbox"><input type="checkbox" name="avoid_ambiguous" value="true" {% if characters.avoid_ambiguous %}checked{% endif %}> Avoid look-alike characters (I l 1 O 0 o)</label>
+      </fieldset>
+    {% else %}
+      <div class="field">
+        <label for="words">Number of words</label>
+        <input id="words" name="words" type="number" min="4" max="12" value="{{ passphrase.words }}">
+        <span class="hint">Easy to type and to remember; each word adds about 12.9 bits.</span>
+      </div>
+      <div class="field">
+        <label for="separator">Separator</label>
+        <select id="separator" name="separator">
+          {% for key, label in [('dash', 'Dash (-)'), ('space', 'Space'), ('dot', 'Dot (.)'), ('underscore', 'Underscore (_)'), ('none', 'None')] %}
+          <option value="{{ key }}" {% if separator == key %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <fieldset class="checks">
+        <legend>Options</legend>
+        <label class="checkbox"><input type="checkbox" name="capitalize" value="true" {% if passphrase.capitalize %}checked{% endif %}> Capitalise the words</label>
+        <label class="checkbox"><input type="checkbox" name="add_number" value="true" {% if passphrase.add_number %}checked{% endif %}> Add a number</label>
+      </fieldset>
+    {% endif %}
+    <div><button type="submit" class="btn">Generate</button></div>
+  </form>
+</section>
+{% endblock %}
