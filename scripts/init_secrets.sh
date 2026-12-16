@@ -36,6 +36,7 @@ write db_app_password   password
 write pepper            key256
 write audit_mac_key     key256
 write kek_ring          kek_ring
+write backup_key        key256   # separate key for the encrypted backups
 
 if [[ -s "$DIR/tls_cert" && -s "$DIR/tls_key" && $FORCE -eq 0 ]]; then
   echo "  kept      tls_cert, tls_key"

@@ -48,7 +48,7 @@ services:
       DB_HOST: db
       DB_USER: vaultkeeper_app      # least-privilege role (cannot alter the audit log)
       DB_PASSWORD_FILE: /run/secrets/db_app_password
-    secrets: [db_app_password, kek_ring, audit_mac_key, pepper, tls_cert, tls_key]
+    secrets: [db_app_password, kek_ring, audit_mac_key, pepper, backup_key, tls_cert, tls_key]
     ports:
       - "8443:8443"                 # the only published port (HTTPS)
     depends_on:
@@ -79,6 +79,8 @@ secrets:
     file: ./secrets/audit_mac_key
   pepper:
     file: ./secrets/pepper
+  backup_key:
+    file: ./secrets/backup_key
   tls_cert:
     file: ./secrets/tls_cert
   tls_key:

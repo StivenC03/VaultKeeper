@@ -25,6 +25,9 @@ Open <https://localhost:8443>. The certificate is self-signed for `localhost`, s
 | `docker compose logs -f app` | application logs |
 | `docker compose exec app vaultkeeper --help` | operator command-line interface |
 | `docker compose exec app vaultkeeper verify-log` | verify the integrity of the hash-chained audit log |
+| `docker compose exec app vaultkeeper kek-status` | how many data keys each key-encryption key (KEK) version wraps |
+| `bash scripts/backup.sh` | encrypted database backup in `./backups` (AES-256-GCM, separate `backup_key`) |
+| `bash scripts/restore.sh backups/<file>.vkbak` | restore a backup (replaces the current data) |
 | `docker compose down` | stop, keeping the data |
 | `docker compose down -v` | stop and delete the database volume |
 
@@ -36,6 +39,23 @@ Open <https://localhost:8443>. The certificate is self-signed for `localhost`, s
 4. From then on, logging in needs the master password **and** the code from the app.
 5. **Security log** (menu): every login, failure, lockout and vault access of your account, with in-app notifications. After 10 different wrong passwords in 15 minutes the account is locked for 5, then 10, then at most 15 minutes.
 
+### Operator tasks
+
+The operator works only from a terminal; no administration page exists on the web.
+
+**Rotate the master key (KEK)**, e.g. after a suspected exposure. Data keys are re-wrapped; no vault entry is re-encrypted.
+
+```bash
+bash scripts/add_kek_version.sh                  # adds version N+1 to secrets/kek_ring
+docker compose up -d --force-recreate app        # the app loads the new key ring
+docker compose exec app vaultkeeper rotate-kek   # re-wraps every data key with version N+1
+docker compose exec app vaultkeeper kek-status   # 0 data keys must remain on old versions
+```
+
+The old version can then be deleted from `secrets/kek_ring` (and the app recreated).
+
+**Backups.** `scripts/backup.sh` pipes `pg_dump` from the `db` container into the `app` container, which encrypts it with the `backup_key` secret: the plaintext dump never touches the disk. Schedule it daily (e.g. cron `0 3 * * *`) and keep `secrets/backup_key` in a safe place apart from the backups.
+
 ### Deployment
 
 | Service | Image | Role |
@@ -44,7 +64,7 @@ Open <https://localhost:8443>. The certificate is self-signed for `localhost`, s
 | `migrate` | `vaultkeeper-app` | one-shot job: `alembic upgrade head` with the owner role, then exits |
 | `app` | `vaultkeeper-app` | FastAPI + Uvicorn over HTTPS on port 8443, non-root, read-only file system |
 
-Secrets (`secrets/`, mounted in `/run/secrets`): `kek_ring` (key-encryption keys), `audit_mac_key`, `pepper`, `db_owner_password`, `db_app_password`, `tls_cert`, `tls_key`. The application connects with the least-privilege role `vaultkeeper_app`.
+Secrets (`secrets/`, mounted in `/run/secrets`): `kek_ring` (key-encryption keys), `audit_mac_key`, `pepper`, `backup_key`, `db_owner_password`, `db_app_password`, `tls_cert`, `tls_key`. After pulling a version that adds a secret, run `bash scripts/init_secrets.sh` again: it keeps the existing ones and generates only the missing ones. The application connects with the least-privilege role `vaultkeeper_app`.
 
 ## Architecture
 
