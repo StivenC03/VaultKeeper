@@ -72,6 +72,15 @@ class SqlWrappedKeyStore:
     def users_with_keys(self) -> Iterable[UUID]:
         return self._db.scalars(select(UserRow.id).where(UserRow.dek_wrapped.is_not(None))).all()
 
+    def version_counts(self) -> dict[int, int]:
+        """How many data keys are wrapped by each KEK version (for the operator)."""
+        rows = self._db.execute(
+            select(UserRow.dek_kek_version, func.count())
+            .where(UserRow.dek_wrapped.is_not(None))
+            .group_by(UserRow.dek_kek_version)
+        )
+        return {version: count for version, count in rows}
+
 
 class SessionRepository:
     def __init__(self, db: Session) -> None:

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import re
 
 from fastapi.testclient import TestClient
@@ -15,7 +16,8 @@ VALUE_RE = re.compile(r'id="generated" type="text" value="([^"]+)"')
 def generated(page: str) -> str:
     match = VALUE_RE.search(page)
     assert match, "no generated password on the page"
-    return match.group(1)
+    # The value is HTML-escaped in the page (e.g. "&" -> "&amp;"): decode it.
+    return html.unescape(match.group(1))
 
 
 def test_generator_page_shows_a_password_and_its_strength(

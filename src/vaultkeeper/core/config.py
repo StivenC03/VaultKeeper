@@ -53,6 +53,9 @@ class Secrets:
     kek_ring: dict[int, bytes]
     audit_mac_key: bytes
     pepper: bytes
+    #: Separate key for the encrypted database backups (optional: only the
+    #: operator commands need it, the web application never reads it).
+    backup_key: bytes | None = None
 
     @classmethod
     def from_directory(cls, directory: Path) -> Secrets:
@@ -63,10 +66,14 @@ class Secrets:
             except OSError as exc:
                 raise ConfigurationError(f"cannot read secret {name!r} in {directory}") from exc
 
+        backup_file = directory / "backup_key"
         return cls(
             kek_ring=parse_kek_ring(read("kek_ring")),
             audit_mac_key=_decode_key(read("audit_mac_key"), "audit_mac_key"),
             pepper=_decode_key(read("pepper"), "pepper"),
+            backup_key=(
+                _decode_key(read("backup_key"), "backup_key") if backup_file.exists() else None
+            ),
         )
 
     @classmethod
@@ -76,6 +83,7 @@ class Secrets:
             kek_ring={1: os.urandom(32)},
             audit_mac_key=os.urandom(32),
             pepper=os.urandom(32),
+            backup_key=os.urandom(32),
         )
 
     def __repr__(self) -> str:
