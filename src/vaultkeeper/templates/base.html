@@ -21,6 +21,7 @@
         {% set path = request.url.path %}
         {% if signed_in %}
           <a href="/vault" {% if path.startswith('/vault') %}aria-current="page"{% endif %}>Vault</a>
+          <a href="/generator" {% if path == '/generator' %}aria-current="page"{% endif %}>Generator</a>
           <a href="/log" {% if path == '/log' %}aria-current="page"{% endif %}>Security log</a>
           <span class="nav__user">{{ session.username }}</span>
           <form method="post" action="/logout" class="inline">

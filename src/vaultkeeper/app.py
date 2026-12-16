@@ -61,6 +61,7 @@ from vaultkeeper.core.security.ratelimit import RateLimiter, SqlRateLimiter
 from vaultkeeper.core.security.sessions import SessionStore
 from vaultkeeper.core.web import public
 from vaultkeeper.core.web.templating import render
+from vaultkeeper.generator.web import routes as generator_routes
 from vaultkeeper.vault.web import routes as vault_routes
 
 log = logging.getLogger("vaultkeeper")
@@ -186,6 +187,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(auth_routes.second_factor)
     app.include_router(vault_routes.router)
     app.include_router(audit_routes.router)
+    app.include_router(generator_routes.router)
 
     _register_error_handlers(app)
     return app
