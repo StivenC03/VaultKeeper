@@ -86,6 +86,12 @@ def vault_index(
     return render(request, "vault/index.html", {"entries": entries, "q": q})
 
 
+# ---------------------------------------------------------------- health report (FR-09)
+@router.get("/vault/health")
+def password_health(request: Request, service: VaultService = Depends(get_vault_service)):
+    return render(request, "vault/health.html", {"report": service.health_report()})
+
+
 # ---------------------------------------------------------------- create
 @router.get("/vault/new")
 def new_entry_page(request: Request):
