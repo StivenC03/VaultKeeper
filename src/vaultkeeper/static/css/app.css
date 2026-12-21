@@ -49,6 +49,9 @@ code, .mono { font-family: var(--mono); }
 .nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .nav a { color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 6px; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--text); background: var(--bg); }
+/* a .btn inside the nav keeps its own colours (".nav a" is more specific than ".btn") */
+.nav a.btn { color: #fff; background: var(--primary); }
+.nav a.btn:hover { color: #fff; background: var(--primary-dark); }
 .inline { display: inline; margin: 0; }
 
 .footer { color: var(--muted); font-size: .85rem; padding: 20px 0; border-top: 1px solid var(--border); }
