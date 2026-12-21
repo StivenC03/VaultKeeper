@@ -1,0 +1,78 @@
+diff --git a/src/vaultkeeper/static/css/app.css b/src/vaultkeeper/static/css/app.css
+index fefe0b7..057fb6f 100644
+--- a/src/vaultkeeper/static/css/app.css
++++ b/src/vaultkeeper/static/css/app.css
+@@ -184,6 +184,17 @@ textarea { min-height: 96px; resize: vertical; }
+ .tag--warning { background: #fff4e0; color: #7a4e00; }
+ a.nav__user { text-decoration: none; }
+ 
++/* ---------- password health ---------- */
++.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px;
++         margin-bottom: 20px; }
++.stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
++        padding: 14px; text-align: center; }
++.stat__value { display: block; font-size: 1.8rem; font-weight: 700; }
++.stat__label { color: var(--muted); font-size: .9rem; }
++.stat--ok .stat__value { color: var(--success); }
++.stat--bad .stat__value { color: var(--danger); }
++.panel-note { padding: 0 14px; }
++
+ /* ---------- alerts ---------- */
+ .alert { padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; border: 1px solid; }
+ .alert--error { background: #fdecea; border-color: #f5c6c0; color: #8a2a1f; }
+diff --git a/src/vaultkeeper/templates/vault/index.html b/src/vaultkeeper/templates/vault/index.html
+index 684028d..0d72476 100644
+--- a/src/vaultkeeper/templates/vault/index.html
++++ b/src/vaultkeeper/templates/vault/index.html
+@@ -3,7 +3,10 @@
+ {% block content %}
+ <div class="page-head">
+   <h1>Your vault</h1>
+-  <a class="btn" href="/vault/new">New entry</a>
++  <div class="actions">
++    <a class="btn btn--ghost" href="/vault/health">Password health</a>
++    <a class="btn" href="/vault/new">New entry</a>
++  </div>
+ </div>
+ 
+ <form method="get" action="/vault" class="search" role="search">
+diff --git a/src/vaultkeeper/vault/services/vault_service.py b/src/vaultkeeper/vault/services/vault_service.py
+index 410d80b..728ee29 100644
+--- a/src/vaultkeeper/vault/services/vault_service.py
++++ b/src/vaultkeeper/vault/services/vault_service.py
+@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
+ from vaultkeeper.vault.data.models import EntryNotFound, VaultEntry
+ from vaultkeeper.vault.data.repositories import VaultRepository
+ from vaultkeeper.vault.domain.entries import EntryDraft, InvalidEntry, matches
++from vaultkeeper.vault.domain.health import HealthReport, build_report
+ 
+ __all__ = ["EntryNotFound", "InvalidEntry", "VaultService"]
+ 
+@@ -36,6 +37,10 @@ class VaultService:
+             entries = [e for e in entries if matches(e, query)]
+         return sorted(entries, key=lambda e: e.text("title").lower())
+ 
++    def health_report(self) -> HealthReport:
++        """FR-09: another access path to the vault, protected by the same stack."""
++        return build_report(self._repo.list(self._principal))
++
+     def all_tags(self) -> list[str]:
+         tags = {t for e in self._repo.list(self._principal) for t in e.tag_list}
+         return sorted(tags)
+diff --git a/src/vaultkeeper/vault/web/routes.py b/src/vaultkeeper/vault/web/routes.py
+index 0289c2e..34bb287 100644
+--- a/src/vaultkeeper/vault/web/routes.py
++++ b/src/vaultkeeper/vault/web/routes.py
+@@ -86,6 +86,12 @@ def vault_index(
+     return render(request, "vault/index.html", {"entries": entries, "q": q})
+ 
+ 
++# ---------------------------------------------------------------- health report (FR-09)
++@router.get("/vault/health")
++def password_health(request: Request, service: VaultService = Depends(get_vault_service)):
++    return render(request, "vault/health.html", {"report": service.health_report()})
++
++
+ # ---------------------------------------------------------------- create
+ @router.get("/vault/new")
+ def new_entry_page(request: Request):

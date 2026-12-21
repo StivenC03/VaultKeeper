@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from vaultkeeper.vault.data.models import EntryNotFound, VaultEntry
 from vaultkeeper.vault.data.repositories import VaultRepository
 from vaultkeeper.vault.domain.entries import EntryDraft, InvalidEntry, matches
+from vaultkeeper.vault.domain.health import HealthReport, build_report
 
 __all__ = ["EntryNotFound", "InvalidEntry", "VaultService"]
 
@@ -35,6 +36,10 @@ class VaultService:
         if query.strip():
             entries = [e for e in entries if matches(e, query)]
         return sorted(entries, key=lambda e: e.text("title").lower())
+
+    def health_report(self) -> HealthReport:
+        """FR-09: another access path to the vault, protected by the same stack."""
+        return build_report(self._repo.list(self._principal))
 
     def all_tags(self) -> list[str]:
         tags = {t for e in self._repo.list(self._principal) for t in e.tag_list}

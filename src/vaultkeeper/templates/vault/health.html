@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Password health{% endblock %}
+{% block content %}
+<p><a href="/vault">&larr; Back to the vault</a></p>
+<h1>Password health</h1>
+<p class="muted">Checked on the server on your decrypted entries; nothing leaves VaultKeeper.</p>
+
+<section class="stats">
+  <div class="stat"><span class="stat__value">{{ report.total }}</span><span class="stat__label">entries</span></div>
+  <div class="stat stat--ok"><span class="stat__value">{{ report.healthy }}</span><span class="stat__label">healthy</span></div>
+  <div class="stat {{ 'stat--bad' if report.weak else '' }}"><span class="stat__value">{{ report.weak | length }}</span><span class="stat__label">weak</span></div>
+  <div class="stat {{ 'stat--bad' if report.reused else '' }}"><span class="stat__value">{{ report.reused_entries }}</span><span class="stat__label">reused</span></div>
+</section>
+
+{% if not report.weak and not report.reused %}
+<section class="panel empty">
+  <h2>{{ 'All good' if report.total else 'Nothing to check yet' }}</h2>
+  <p class="muted">{{ 'No weak or reused passwords in your vault.' if report.total else 'Add some entries to your vault first.' }}</p>
+</section>
+{% endif %}
+
+{% if report.weak %}
+<section class="panel table-panel">
+  <div class="panel-head"><h2>Weak passwords</h2></div>
+  <table class="table">
+    <thead><tr><th>Entry</th><th>Why</th><th>Time to crack (offline, slow hash)</th><th></th></tr></thead>
+    <tbody>
+      {% for w in report.weak %}
+      <tr>
+        <td><a href="/vault/{{ w.entry_id }}">{{ w.title }}</a></td>
+        <td>{{ w.warning }}{% if w.suggestions %}<br><span class="muted small">{{ w.suggestions | join(' ') }}</span>{% endif %}</td>
+        <td class="nowrap">{{ w.crack_time }}</td>
+        <td><a class="btn btn--ghost btn--small" href="/vault/{{ w.entry_id }}/edit">Change</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+{% if report.reused %}
+<section class="panel table-panel">
+  <div class="panel-head"><h2>Reused passwords</h2></div>
+  <p class="muted panel-note">If one of these sites is breached, the attacker can log in to all the others.
+    Give each entry its own password: the <a href="/generator">generator</a> can help.</p>
+  <table class="table">
+    <thead><tr><th>Group</th><th>Entries sharing the same password</th></tr></thead>
+    <tbody>
+      {% for g in report.reused %}
+      <tr>
+        <td>#{{ loop.index }}</td>
+        <td>{% for eid, title in g.entries %}<a href="/vault/{{ eid }}/edit">{{ title }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+{% endblock %}
