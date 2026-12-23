@@ -1,0 +1,5 @@
+# Secrets of the throw-away validation stack: never commit them.
+.secrets/
+# Temporary files of the scripts (seeds of the test users, cookies).
+.tmp/
+__pycache__/

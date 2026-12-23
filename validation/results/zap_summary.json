@@ -1,0 +1,136 @@
+{
+  "environment": {
+    "date": "2026-12-21T19:22:52+01:00",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1360P",
+    "logical_cpus_host": 16,
+    "docker_server": "29.10.2",
+    "docker_vm": "16 CPU, 8096968704 bytes RAM",
+    "compose": "5.8.1",
+    "git_commit": "5e32eb1"
+  },
+  "scenario": "OWASP ZAP baseline (passive) against the validation stack",
+  "zap_image": "ghcr.io/zaproxy/zaproxy:stable",
+  "unauthenticated": {
+    "target": "https://app:8443",
+    "exit_code": 0,
+    "alerts_by_risk": {
+      "Low": 1,
+      "Informational": 6
+    },
+    "alerts": [
+      {
+        "risk": "Low (Medium)",
+        "name": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+        "instances": 4
+      },
+      {
+        "risk": "Informational (High)",
+        "name": "Authentication Request Identified",
+        "instances": 1
+      },
+      {
+        "risk": "Informational (Medium)",
+        "name": "Information Disclosure - Suspicious Comments",
+        "instances": 1
+      },
+      {
+        "risk": "Informational (Medium)",
+        "name": "Non-Storable Content",
+        "instances": 5
+      },
+      {
+        "risk": "Informational (Low)",
+        "name": "Re-examine Cache-control Directives",
+        "instances": 4
+      },
+      {
+        "risk": "Informational (Medium)",
+        "name": "Session Management Response Identified",
+        "instances": 4
+      },
+      {
+        "risk": "Informational (Medium)",
+        "name": "Storable and Cacheable Content",
+        "instances": 3
+      }
+    ]
+  },
+  "authenticated": {
+    "target": "https://app:8443/vault",
+    "exit_code": 0,
+    "alerts_by_risk": {
+      "Medium": 1,
+      "Low": 6,
+      "Informational": 6
+    },
+    "alerts": [
+      {
+        "risk": "Medium (High)",
+        "name": "Content Security Policy (CSP) Header Not Set",
+        "instances": 2
+      },
+      {
+        "risk": "Low (Medium)",
+        "name": "Application Error Disclosure",
+        "instances": 2
+      },
+      {
+        "risk": "Low (Medium)",
+        "name": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+        "instances": 5
+      },
+      {
+        "risk": "Low (Medium)",
+        "name": "Permissions Policy Header Not Set",
+        "instances": 2
+      },
+      {
+        "risk": "Low (Medium)",
+        "name": "Private IP Disclosure",
+        "instances": 2
+      },
+      {
+        "risk": "Low (High)",
+        "name": "Strict-Transport-Security Header Not Set",
+        "instances": 2
+      },
+      {
+        "risk": "Low (Low)",
+        "name": "Timestamp Disclosure - Unix",
+        "instances": 5
+      },
+      {
+        "risk": "Informational (Low)",
+        "name": "Authentication Request Identified",
+        "instances": 1
+      },
+      {
+        "risk": "Informational (Medium)",
+        "name": "Information Disclosure - Suspicious Comments",
+        "instances": 1
+      },
+      {
+        "risk": "Informational (Medium)",
+        "name": "Non-Storable Content",
+        "instances": 4
+      },
+      {
+        "risk": "Informational (Low)",
+        "name": "Re-examine Cache-control Directives",
+        "instances": 5
+      },
+      {
+        "risk": "Informational (Medium)",
+        "name": "Session Management Response Identified",
+        "instances": 1
+      },
+      {
+        "risk": "Informational (Medium)",
+        "name": "Storable and Cacheable Content",
+        "instances": 3
+      }
+    ],
+    "session_still_valid_after_scan": false
+  }
+}

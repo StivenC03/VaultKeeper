@@ -1,0 +1,1242 @@
+{
+  "environment": {
+    "date": "2026-12-21T18:23:44+01:00",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1360P",
+    "logical_cpus_host": 16,
+    "docker_server": "29.10.2",
+    "docker_vm": "16 CPU, 8096968704 bytes RAM",
+    "compose": "5.8.1",
+    "git_commit": "5e32eb1"
+  },
+  "scenario": "QAS-8: 20 simultaneous logins (password + TOTP), 6 waves 35 s apart, one container (IP) per user",
+  "logins_attempted": 120,
+  "logins_ok": 120,
+  "failures": 0,
+  "status_codes": [
+    [
+      303,
+      303
+    ]
+  ],
+  "password_step_s": {
+    "median": 0.48280570700001135,
+    "p95": 0.7307949350001763,
+    "max": 0.7479465640001308
+  },
+  "full_login_s": {
+    "median": 0.9746787839999342,
+    "p95": 1.1555277559998558,
+    "max": 1.2649722470000597
+  },
+  "max_start_skew_ms": 32.640695571899414,
+  "app_memory_mib": {
+    "idle": 88.66,
+    "peak_during_test": 315.7,
+    "samples": 392
+  },
+  "target": "p95 <= 1.5 s; hashing memory <= 256 MiB",
+  "met": true,
+  "raw": [
+    {
+      "wave": 0,
+      "scheduled": 1797873626.0153682,
+      "late_start_ms": 4.320621490478516,
+      "password_step_s": 0.6948797390000436,
+      "full_login_s": 1.0232869670001037,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 1,
+      "scheduled": 1797873661.0153682,
+      "late_start_ms": 2.185344696044922,
+      "password_step_s": 0.6642253039999559,
+      "full_login_s": 1.0225902509998832,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 2,
+      "scheduled": 1797873696.0153682,
+      "late_start_ms": 0.4165172576904297,
+      "password_step_s": 0.45895617599990146,
+      "full_login_s": 0.9756043759998647,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 3,
+      "scheduled": 1797873731.0153682,
+      "late_start_ms": 14.701604843139648,
+      "password_step_s": 0.3842447470001389,
+      "full_login_s": 0.9488467380001566,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 4,
+      "scheduled": 1797873766.0153682,
+      "late_start_ms": 7.5855255126953125,
+      "password_step_s": 0.22559645999990607,
+      "full_login_s": 0.688041357999964,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 5,
+      "scheduled": 1797873801.0153682,
+      "late_start_ms": 0.8900165557861328,
+      "password_step_s": 0.34953848600002857,
+      "full_login_s": 0.7313826829999925,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 0,
+      "scheduled": 1797873626.0153682,
+      "late_start_ms": 1.317739486694336,
+      "password_step_s": 0.6246026589999474,
+      "full_login_s": 0.9829661050000595,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 1,
+      "scheduled": 1797873661.0153682,
+      "late_start_ms": 1.2087821960449219,
+      "password_step_s": 0.3883994409998195,
+      "full_login_s": 0.8857565519999753,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 2,
+      "scheduled": 1797873696.0153682,
+      "late_start_ms": 0.2541542053222656,
+      "password_step_s": 0.36096612000005734,
+      "full_login_s": 0.9267800309999075,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 3,
+      "scheduled": 1797873731.0153682,
+      "late_start_ms": 0.5280971527099609,
+      "password_step_s": 0.6502265919998536,
+      "full_login_s": 1.1344059299999572,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 4,
+      "scheduled": 1797873766.0153682,
+      "late_start_ms": 10.385274887084961,
+      "password_step_s": 0.6753348370000367,
+      "full_login_s": 0.9897447210000792,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 5,
+      "scheduled": 1797873801.0153682,
+      "late_start_ms": 0.61798095703125,
+      "password_step_s": 0.2368373449999126,
+      "full_login_s": 0.7815351899998859,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 0,
+      "scheduled": 1797873626.0153682,
+      "late_start_ms": 10.462522506713867,
+      "password_step_s": 0.4765372730000763,
+      "full_login_s": 0.9386241600000176,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 1,
+      "scheduled": 1797873661.0153682,
+      "late_start_ms": 0.3440380096435547,
+      "password_step_s": 0.4777988590001314,
+      "full_login_s": 0.9354084870001316,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 2,
+      "scheduled": 1797873696.0153682,
+      "late_start_ms": 4.269599914550781,
+      "password_step_s": 0.25840252700004385,
+      "full_login_s": 0.7187696739999865,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 3,
+      "scheduled": 1797873731.0153682,
+      "late_start_ms": 5.573272705078125,
+      "password_step_s": 0.2849367710000479,
+      "full_login_s": 0.7629943460001414,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 4,
+      "scheduled": 1797873766.0153682,
+      "late_start_ms": 9.884834289550781,
+      "password_step_s": 0.3239047480001318,
+      "full_login_s": 0.8284227080000619,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 5,
+      "scheduled": 1797873801.0153682,
+      "late_start_ms": 13.669967651367188,
+      "password_step_s": 0.6745309909999833,
+      "full_login_s": 1.241490481000028,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 0,
+      "scheduled": 1797873626.0153682,
+      "late_start_ms": 7.119417190551758,
+      "password_step_s": 0.5906815549999465,
+      "full_login_s": 0.9634177010000258,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 1,
+      "scheduled": 1797873661.0153682,
+      "late_start_ms": 2.5322437286376953,
+      "password_step_s": 0.3660336529999313,
+      "full_login_s": 0.8510549560000982,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 2,
+      "scheduled": 1797873696.0153682,
+      "late_start_ms": 5.264520645141602,
+      "password_step_s": 0.28198399799998697,
+      "full_login_s": 0.8355615119999129,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 3,
+      "scheduled": 1797873731.0153682,
+      "late_start_ms": 7.900238037109375,
+      "password_step_s": 0.7148796559999937,
+      "full_login_s": 1.1555277559998558,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 4,
+      "scheduled": 1797873766.0153682,
+      "late_start_ms": 4.826784133911133,
+      "password_step_s": 0.5915206960000887,
+      "full_login_s": 0.9764970989999711,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 5,
+      "scheduled": 1797873801.0153682,
+      "late_start_ms": 0.453948974609375,
+      "password_step_s": 0.4577047279999533,
+      "full_login_s": 0.9975022329999774,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 0,
+      "scheduled": 1797873626.0153682,
+      "late_start_ms": 7.730245590209961,
+      "password_step_s": 0.4352263389998825,
+      "full_login_s": 0.9126213909999024,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 1,
+      "scheduled": 1797873661.0153682,
+      "late_start_ms": 3.3104419708251953,
+      "password_step_s": 0.6965797739999289,
+      "full_login_s": 1.0127002159999847,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 2,
+      "scheduled": 1797873696.0153682,
+      "late_start_ms": 3.7908554077148438,
+      "password_step_s": 0.6453676659998564,
+      "full_login_s": 1.009068329999991,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 3,
+      "scheduled": 1797873731.0153682,
+      "late_start_ms": 9.964227676391602,
+      "password_step_s": 0.296731975000057,
+      "full_login_s": 1.013810967999916,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 4,
+      "scheduled": 1797873766.0153682,
+      "late_start_ms": 0.5614757537841797,
+      "password_step_s": 0.3626431240002148,
+      "full_login_s": 0.914227781000136,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 5,
+      "scheduled": 1797873801.0153682,
+      "late_start_ms": 11.013031005859375,
+      "password_step_s": 0.33797360899984596,
+      "full_login_s": 0.8389321279998967,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 0,
+      "scheduled": 1797873626.0153682,
+      "late_start_ms": 7.082462310791016,
+      "password_step_s": 0.262463999999909,
+      "full_login_s": 0.7445507620000171,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 1,
+      "scheduled": 1797873661.0153682,
+      "late_start_ms": 0.3833770751953125,
+      "password_step_s": 0.5149036600000727,
+      "full_login_s": 0.9869505579999895,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 2,
+      "scheduled": 1797873696.0153682,
+      "late_start_ms": 0.4107952117919922,
+      "password_step_s": 0.323743481000065,
+      "full_login_s": 0.7617999470000996,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 3,
+      "scheduled": 1797873731.0153682,
+      "late_start_ms": 0.7288455963134766,
+      "password_step_s": 0.6743604229998255,
+      "full_login_s": 1.1422234939998361,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 4,
+      "scheduled": 1797873766.0153682,
+      "late_start_ms": 8.224010467529297,
+      "password_step_s": 0.24512474800008022,
+      "full_login_s": 0.8842108880000978,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 5,
+      "scheduled": 1797873801.0153682,
+      "late_start_ms": 0.7269382476806641,
+      "password_step_s": 0.6124575599999389,
+      "full_login_s": 1.117351226999972,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 0,
+      "scheduled": 1797873626.0153682,
+      "late_start_ms": 1.5568733215332031,
+      "password_step_s": 0.23988095300001078,
+      "full_login_s": 0.7250827390000723,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 1,
+      "scheduled": 1797873661.0153682,
+      "late_start_ms": 4.726886749267578,
+      "password_step_s": 0.6298619540000345,
+      "full_login_s": 1.0267143359999409,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 2,
+      "scheduled": 1797873696.0153682,
+      "late_start_ms": 3.1120777130126953,
+      "password_step_s": 0.21455326699992838,
+      "full_login_s": 0.8742846969998936,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 3,
+      "scheduled": 1797873731.0153682,
+      "late_start_ms": 1.7709732055664062,
+      "password_step_s": 0.518157192000217,
+      "full_login_s": 1.0885353060000398,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 4,
+      "scheduled": 1797873766.0153682,
+      "late_start_ms": 7.736444473266602,
+      "password_step_s": 0.5595322039998791,
+      "full_login_s": 0.9568219809998482,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 5,
+      "scheduled": 1797873801.0153682,
+      "late_start_ms": 0.8375644683837891,
+      "password_step_s": 0.33028754900010426,
+      "full_login_s": 0.9496437770001194,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 0,
+      "scheduled": 1797873626.0153682,
+      "late_start_ms": 14.26553726196289,
+      "password_step_s": 0.34712567099995795,
+      "full_login_s": 0.7781952249999904,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 1,
+      "scheduled": 1797873661.0153682,
+      "late_start_ms": 2.366781234741211,
+      "password_step_s": 0.7247608669999863,
+      "full_login_s": 1.0526953290000165,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 2,
+      "scheduled": 1797873696.0153682,
+      "late_start_ms": 0.1583099365234375,
+      "password_step_s": 0.37787012700005107,
+      "full_login_s": 0.9015373480001472,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 3,
+      "scheduled": 1797873731.0153682,
+      "late_start_ms": 0.7562637329101562,
+      "password_step_s": 0.7454760660000375,
+      "full_login_s": 1.1696467270000994,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 4,
+      "scheduled": 1797873766.0153682,
+      "late_start_ms": 0.3325939178466797,
+      "password_step_s": 0.5016642959999444,
+      "full_login_s": 0.9570565280000665,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 5,
+      "scheduled": 1797873801.0153682,
+      "late_start_ms": 0.7715225219726562,
+      "password_step_s": 0.22805807300005654,
+      "full_login_s": 0.9884506559999409,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 0,
+      "scheduled": 1797873626.0153682,
+      "late_start_ms": 14.452219009399414,
+      "password_step_s": 0.5903484350001236,
+      "full_login_s": 0.9795233899999403,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 1,
+      "scheduled": 1797873661.0153682,
+      "late_start_ms": 0.4031658172607422,
+      "password_step_s": 0.27389345499977935,
+      "full_login_s": 0.7352540599999884,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 2,
+      "scheduled": 1797873696.0153682,
+      "late_start_ms": 4.941701889038086,
+      "password_step_s": 0.7371720979999736,
+      "full_login_s": 1.0271095400000831,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 3,
+      "scheduled": 1797873731.0153682,
+      "late_start_ms": 2.3534297943115234,
+      "password_step_s": 0.37020474399992054,
+      "full_login_s": 0.9941950919999272,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 4,
+      "scheduled": 1797873766.0153682,
+      "late_start_ms": 8.690595626831055,
+      "password_step_s": 0.2298327099999824,
+      "full_login_s": 0.7271930559998054,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 5,
+      "scheduled": 1797873801.0153682,
+      "late_start_ms": 11.143684387207031,
+      "password_step_s": 0.4320565959999385,
+      "full_login_s": 0.9558205890000409,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 0,
+      "scheduled": 1797873626.0153682,
+      "late_start_ms": 1.8317699432373047,
+      "password_step_s": 0.6857503649998762,
+      "full_login_s": 1.01991706900003,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 1,
+      "scheduled": 1797873661.0153682,
+      "late_start_ms": 1.6009807586669922,
+      "password_step_s": 0.7346120619999965,
+      "full_login_s": 1.0389830890001122,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 2,
+      "scheduled": 1797873696.0153682,
+      "late_start_ms": 0.3402233123779297,
+      "password_step_s": 0.4015924200000427,
+      "full_login_s": 0.8665102880001996,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 3,
+      "scheduled": 1797873731.0153682,
+      "late_start_ms": 2.352476119995117,
+      "password_step_s": 0.269920306999893,
+      "full_login_s": 0.9127771089999897,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 4,
+      "scheduled": 1797873766.0153682,
+      "late_start_ms": 12.01176643371582,
+      "password_step_s": 0.5687134250001691,
+      "full_login_s": 0.9790039250001428,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 5,
+      "scheduled": 1797873801.0153682,
+      "late_start_ms": 0.6644725799560547,
+      "password_step_s": 0.6885869230000026,
+      "full_login_s": 1.2649722470000597,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 0,
+      "scheduled": 1797873626.0153682,
+      "late_start_ms": 5.088329315185547,
+      "password_step_s": 0.343235211000092,
+      "full_login_s": 0.9358578060000582,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 1,
+      "scheduled": 1797873661.0153682,
+      "late_start_ms": 2.3076534271240234,
+      "password_step_s": 0.48397614700002123,
+      "full_login_s": 0.9602794170000379,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 2,
+      "scheduled": 1797873696.0153682,
+      "late_start_ms": 0.396728515625,
+      "password_step_s": 0.7061599710000337,
+      "full_login_s": 1.0249345910001466,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 3,
+      "scheduled": 1797873731.0153682,
+      "late_start_ms": 0.1995563507080078,
+      "password_step_s": 0.48586906299988186,
+      "full_login_s": 1.0767563489998793,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 4,
+      "scheduled": 1797873766.0153682,
+      "late_start_ms": 10.111093521118164,
+      "password_step_s": 0.6725810890000048,
+      "full_login_s": 0.9971260590000384,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 5,
+      "scheduled": 1797873801.0153682,
+      "late_start_ms": 0.8392333984375,
+      "password_step_s": 0.6938480860001164,
+      "full_login_s": 1.2408158060000005,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 0,
+      "scheduled": 1797873626.0153682,
+      "late_start_ms": 7.16090202331543,
+      "password_step_s": 0.6902364989998659,
+      "full_login_s": 0.9957231109999611,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 1,
+      "scheduled": 1797873661.0153682,
+      "late_start_ms": 6.319522857666016,
+      "password_step_s": 0.26563340399980007,
+      "full_login_s": 0.7930458739999722,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 2,
+      "scheduled": 1797873696.0153682,
+      "late_start_ms": 7.112741470336914,
+      "password_step_s": 0.5113055849999455,
+      "full_login_s": 0.9580412299999352,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 3,
+      "scheduled": 1797873731.0153682,
+      "late_start_ms": 17.031431198120117,
+      "password_step_s": 0.5025506850001875,
+      "full_login_s": 1.0817929360000562,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 4,
+      "scheduled": 1797873766.0153682,
+      "late_start_ms": 7.17616081237793,
+      "password_step_s": 0.46897697999997945,
+      "full_login_s": 0.9233895360000588,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 5,
+      "scheduled": 1797873801.0153682,
+      "late_start_ms": 13.091564178466797,
+      "password_step_s": 0.47478635700008454,
+      "full_login_s": 1.0105606490001264,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 0,
+      "scheduled": 1797873626.0153682,
+      "late_start_ms": 1.3201236724853516,
+      "password_step_s": 0.48932023099996513,
+      "full_login_s": 0.9737531920000038,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 1,
+      "scheduled": 1797873661.0153682,
+      "late_start_ms": 4.262685775756836,
+      "password_step_s": 0.2787273540000115,
+      "full_login_s": 0.908112926000058,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 2,
+      "scheduled": 1797873696.0153682,
+      "late_start_ms": 9.75346565246582,
+      "password_step_s": 0.5115379530000155,
+      "full_login_s": 0.9728958020000391,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 3,
+      "scheduled": 1797873731.0153682,
+      "late_start_ms": 0.5147457122802734,
+      "password_step_s": 0.28016099899991787,
+      "full_login_s": 0.815616183999964,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 4,
+      "scheduled": 1797873766.0153682,
+      "late_start_ms": 9.32455062866211,
+      "password_step_s": 0.46840627200003837,
+      "full_login_s": 0.9610786910000115,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 5,
+      "scheduled": 1797873801.0153682,
+      "late_start_ms": 0.4756450653076172,
+      "password_step_s": 0.26649611799984996,
+      "full_login_s": 0.8184617379999963,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 0,
+      "scheduled": 1797873626.0153682,
+      "late_start_ms": 6.935834884643555,
+      "password_step_s": 0.366314624999859,
+      "full_login_s": 0.898218512999847,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 1,
+      "scheduled": 1797873661.0153682,
+      "late_start_ms": 1.7044544219970703,
+      "password_step_s": 0.2893448550000812,
+      "full_login_s": 0.8255008720000205,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 2,
+      "scheduled": 1797873696.0153682,
+      "late_start_ms": 4.940271377563477,
+      "password_step_s": 0.734105295000063,
+      "full_login_s": 1.0332577100000435,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 3,
+      "scheduled": 1797873731.0153682,
+      "late_start_ms": 23.834943771362305,
+      "password_step_s": 0.5000500759999795,
+      "full_login_s": 1.0833723339999324,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 4,
+      "scheduled": 1797873766.0153682,
+      "late_start_ms": 10.040283203125,
+      "password_step_s": 0.6110391610000079,
+      "full_login_s": 1.013884846999872,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 5,
+      "scheduled": 1797873801.0153682,
+      "late_start_ms": 14.92619514465332,
+      "password_step_s": 0.2990094530000533,
+      "full_login_s": 0.8666448200001469,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 0,
+      "scheduled": 1797873626.0153682,
+      "late_start_ms": 15.30599594116211,
+      "password_step_s": 0.6942801259999669,
+      "full_login_s": 1.0192544609999459,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 1,
+      "scheduled": 1797873661.0153682,
+      "late_start_ms": 12.44807243347168,
+      "password_step_s": 0.488008291000142,
+      "full_login_s": 0.957325888000014,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 2,
+      "scheduled": 1797873696.0153682,
+      "late_start_ms": 5.020618438720703,
+      "password_step_s": 0.48430022100001224,
+      "full_login_s": 0.9455645090001781,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 3,
+      "scheduled": 1797873731.0153682,
+      "late_start_ms": 9.467601776123047,
+      "password_step_s": 0.5900162729999465,
+      "full_login_s": 1.118122620000122,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 4,
+      "scheduled": 1797873766.0153682,
+      "late_start_ms": 4.916191101074219,
+      "password_step_s": 0.23556312899995646,
+      "full_login_s": 0.7814130239999031,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 5,
+      "scheduled": 1797873801.0153682,
+      "late_start_ms": 12.260675430297852,
+      "password_step_s": 0.6667429880001237,
+      "full_login_s": 1.177619562000018,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 0,
+      "scheduled": 1797873626.0153682,
+      "late_start_ms": 6.982088088989258,
+      "password_step_s": 0.6217308179998327,
+      "full_login_s": 1.0052062779998323,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 1,
+      "scheduled": 1797873661.0153682,
+      "late_start_ms": 0.2396106719970703,
+      "password_step_s": 0.7390109170000869,
+      "full_login_s": 1.062842307999972,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 2,
+      "scheduled": 1797873696.0153682,
+      "late_start_ms": 0.2994537353515625,
+      "password_step_s": 0.28895051399990734,
+      "full_login_s": 0.8145490059998792,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 3,
+      "scheduled": 1797873731.0153682,
+      "late_start_ms": 0.9443759918212891,
+      "password_step_s": 0.38522838000017146,
+      "full_login_s": 1.0664204400000017,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 4,
+      "scheduled": 1797873766.0153682,
+      "late_start_ms": 10.055065155029297,
+      "password_step_s": 0.6862985120001213,
+      "full_login_s": 1.019821401000172,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 5,
+      "scheduled": 1797873801.0153682,
+      "late_start_ms": 0.9050369262695312,
+      "password_step_s": 0.6622937740000907,
+      "full_login_s": 1.2131411749999188,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 0,
+      "scheduled": 1797873626.0153682,
+      "late_start_ms": 5.042791366577148,
+      "password_step_s": 0.2728511249999883,
+      "full_login_s": 0.8459679300001426,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 1,
+      "scheduled": 1797873661.0153682,
+      "late_start_ms": 1.1889934539794922,
+      "password_step_s": 0.5974539480000658,
+      "full_login_s": 0.9971600200001376,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 2,
+      "scheduled": 1797873696.0153682,
+      "late_start_ms": 1.8215179443359375,
+      "password_step_s": 0.583079810000072,
+      "full_login_s": 0.9875036210000872,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 3,
+      "scheduled": 1797873731.0153682,
+      "late_start_ms": 15.819072723388672,
+      "password_step_s": 0.6250950300000113,
+      "full_login_s": 1.1015976950000095,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 4,
+      "scheduled": 1797873766.0153682,
+      "late_start_ms": 4.853487014770508,
+      "password_step_s": 0.3381774149997909,
+      "full_login_s": 0.7985577529998409,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 5,
+      "scheduled": 1797873801.0153682,
+      "late_start_ms": 3.918170928955078,
+      "password_step_s": 0.5728100630001336,
+      "full_login_s": 1.066420123999933,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 0,
+      "scheduled": 1797873626.0153682,
+      "late_start_ms": 4.050970077514648,
+      "password_step_s": 0.4816352670000015,
+      "full_login_s": 0.952963071999875,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 1,
+      "scheduled": 1797873661.0153682,
+      "late_start_ms": 2.7365684509277344,
+      "password_step_s": 0.3765217229999962,
+      "full_login_s": 0.9756954310000765,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 2,
+      "scheduled": 1797873696.0153682,
+      "late_start_ms": 4.861116409301758,
+      "password_step_s": 0.6491442460001053,
+      "full_login_s": 0.9997198630001094,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 3,
+      "scheduled": 1797873731.0153682,
+      "late_start_ms": 8.30078125,
+      "password_step_s": 0.3990258370001811,
+      "full_login_s": 1.0538832600000205,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 4,
+      "scheduled": 1797873766.0153682,
+      "late_start_ms": 7.881879806518555,
+      "password_step_s": 0.3278866799998923,
+      "full_login_s": 0.9422645330000705,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 5,
+      "scheduled": 1797873801.0153682,
+      "late_start_ms": 3.6482810974121094,
+      "password_step_s": 0.2054771250000158,
+      "full_login_s": 0.6882920010000362,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 0,
+      "scheduled": 1797873626.0153682,
+      "late_start_ms": 7.111549377441406,
+      "password_step_s": 0.38394449600014013,
+      "full_login_s": 0.8718358220000937,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 1,
+      "scheduled": 1797873661.0153682,
+      "late_start_ms": 7.762432098388672,
+      "password_step_s": 0.38298123899994607,
+      "full_login_s": 0.9413392500000555,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 2,
+      "scheduled": 1797873696.0153682,
+      "late_start_ms": 2.869844436645508,
+      "password_step_s": 0.7307949350001763,
+      "full_login_s": 1.043733667999959,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 3,
+      "scheduled": 1797873731.0153682,
+      "late_start_ms": 0.6792545318603516,
+      "password_step_s": 0.7479465640001308,
+      "full_login_s": 1.15310417600017,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 4,
+      "scheduled": 1797873766.0153682,
+      "late_start_ms": 7.552623748779297,
+      "password_step_s": 0.6912108799999714,
+      "full_login_s": 1.008529327000133,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 5,
+      "scheduled": 1797873801.0153682,
+      "late_start_ms": 15.72108268737793,
+      "password_step_s": 0.43605196899989096,
+      "full_login_s": 0.9004985179999494,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 0,
+      "scheduled": 1797873626.0153682,
+      "late_start_ms": 4.3888092041015625,
+      "password_step_s": 0.2539643590000651,
+      "full_login_s": 0.8127260890000798,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 1,
+      "scheduled": 1797873661.0153682,
+      "late_start_ms": 1.4731884002685547,
+      "password_step_s": 0.5793474179999976,
+      "full_login_s": 1.0051468470001055,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 2,
+      "scheduled": 1797873696.0153682,
+      "late_start_ms": 11.762857437133789,
+      "password_step_s": 0.636699371000077,
+      "full_login_s": 0.9851179199999933,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 3,
+      "scheduled": 1797873731.0153682,
+      "late_start_ms": 32.640695571899414,
+      "password_step_s": 0.7227940080001645,
+      "full_login_s": 1.1473386030002075,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 4,
+      "scheduled": 1797873766.0153682,
+      "late_start_ms": 8.080482482910156,
+      "password_step_s": 0.4457856520000405,
+      "full_login_s": 0.9349144160000833,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    },
+    {
+      "wave": 5,
+      "scheduled": 1797873801.0153682,
+      "late_start_ms": 0.6844997406005859,
+      "password_step_s": 0.6106322159998854,
+      "full_login_s": 1.0952702259999114,
+      "status_password": 303,
+      "status_totp": 303,
+      "ok": true
+    }
+  ]
+}

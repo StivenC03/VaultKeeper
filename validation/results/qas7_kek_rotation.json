@@ -1,0 +1,33 @@
+{
+  "environment": {
+    "date": "2026-12-21T19:31:20+01:00",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1360P",
+    "logical_cpus_host": 16,
+    "docker_server": "29.10.2",
+    "docker_vm": "16 CPU, 8096968704 bytes RAM",
+    "compose": "5.8.1",
+    "git_commit": "5e32eb1"
+  },
+  "scenario": "QAS-7: 1000 seeded users + 1 real user, KEK v1 -> v2",
+  "seed_output": "seeded 1000 users with data keys in 1.4 s",
+  "kek_status_before": "Key ring versions: [1]\n  KEK v1: 1029 data keys (current)",
+  "rotate_kek_output": "Re-wrapped 1029 data keys with KEK v2 in 0.93 s; no vault entry was re-encrypted.\n  KEK v1: 0 data keys\n  KEK v2: 1029 data keys (current)",
+  "rotate_kek_wall_clock_s": 2.135774612426758,
+  "kek_status_after": "Key ring versions: [1, 2]\n  KEK v1: 0 data keys\n  KEK v2: 1029 data keys (current)",
+  "data_keys_left_on_old_versions": 0,
+  "entry_readable_after_rotation": true,
+  "availability_during_rotation": {
+    "probes": 8,
+    "failed": 0,
+    "unavailable_s": 0.0
+  },
+  "app_recreate_to_load_new_ring": {
+    "healthy_after_s": 9.686370611190796,
+    "probes": 36,
+    "failed": 15,
+    "unavailable_s": 4.364769411087036
+  },
+  "target": "no downtime; 1,000 users re-wrapped in <= 60 s; 0 entries re-encrypted",
+  "met": true
+}

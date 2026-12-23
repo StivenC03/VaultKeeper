@@ -1,0 +1,29 @@
+{
+  "environment": {
+    "date": "2026-12-21T19:33:40+01:00",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1360P",
+    "logical_cpus_host": 16,
+    "docker_server": "29.10.2",
+    "docker_vm": "16 CPU, 8096968704 bytes RAM",
+    "compose": "5.8.1",
+    "git_commit": "5e32eb1"
+  },
+  "scenario": "QAS-10: fresh clone of main, documented commands, build without cache",
+  "commands": [
+    "bash scripts/init_secrets.sh",
+    "docker compose up --build -d"
+  ],
+  "steps_s": {
+    "git_clone_s": 0.5,
+    "init_secrets_s": 0.7,
+    "build_no_cache_s": 101.2,
+    "compose_up_s": 9.5,
+    "until_healthy_s": 5.5
+  },
+  "total_from_clone_to_healthy_s": 117.3,
+  "home_page_status": 200,
+  "note": "same PC as the other measurements; base images already downloaded",
+  "target": "running in <= 10 min with <= 3 commands",
+  "met": true
+}

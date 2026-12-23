@@ -1,0 +1,32 @@
+# Override used only by the validation scripts (see validation/README.md).
+# It starts a SEPARATE copy of the stack (project "vkval") on https://localhost:9443,
+# with its own database volume, image tag and secrets, so the measurements
+# (1,000 seeded users, brute-force attack, crash, KEK rotation) never touch the
+# normal deployment on port 8443.
+#   docker compose -p vkval -f compose.yaml -f validation/compose.validation.yaml up --build -d
+# Relative paths are resolved from the repository root (directory of compose.yaml).
+services:
+  migrate:
+    image: vaultkeeper-app:validation
+  app:
+    image: vaultkeeper-app:validation
+    ports: !override
+      - "9443:8443"
+
+secrets:
+  db_owner_password:
+    file: ./validation/.secrets/db_owner_password
+  db_app_password:
+    file: ./validation/.secrets/db_app_password
+  kek_ring:
+    file: ./validation/.secrets/kek_ring
+  audit_mac_key:
+    file: ./validation/.secrets/audit_mac_key
+  pepper:
+    file: ./validation/.secrets/pepper
+  backup_key:
+    file: ./validation/.secrets/backup_key
+  tls_cert:
+    file: ./validation/.secrets/tls_cert
+  tls_key:
+    file: ./validation/.secrets/tls_key

@@ -1,0 +1,25 @@
+{
+  "environment": {
+    "date": "2026-12-21T19:30:44+01:00",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1360P",
+    "logical_cpus_host": 16,
+    "docker_server": "29.10.2",
+    "docker_vm": "16 CPU, 8096968704 bytes RAM",
+    "compose": "5.8.1",
+    "git_commit": "5e32eb1"
+  },
+  "scenario": "QAS-12: SIGKILL to the app process (uvicorn, PID 1 of the container) while entries are being saved",
+  "restart_policy": "unless-stopped",
+  "docker_restart_count": "4",
+  "http_back_after_s": 1.8768727779388428,
+  "docker_healthy_after_s": 6.041055202484131,
+  "entries_confirmed_before_kill": 16,
+  "entries_confirmed_total": 44,
+  "last_confirmed_before_kill": 16,
+  "requests_failed_during_outage": 3,
+  "confirmed_entries_lost": [],
+  "unconfirmed_entries_found": [],
+  "target": "back in <= 30 s; 0 committed changes lost",
+  "met": true
+}

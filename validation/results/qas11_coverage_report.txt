@@ -1,0 +1,44 @@
+........................................................................ [ 40%]
+sss..................................................................... [ 81%]
+.................................                                        [100%]
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name                                                  Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------------------------------------
+src\vaultkeeper\app.py                                  108      2      4      0    98%   229-230
+src\vaultkeeper\audit\data\models.py                     34      1      0      0    97%   15
+src\vaultkeeper\audit\data\repositories.py               59      1      4      1    97%   28
+src\vaultkeeper\audit\services\subscribers.py            69      1     12      2    96%   97->exit, 152
+src\vaultkeeper\audit\web\routes.py                      24      0      2      1    96%   46->48
+src\vaultkeeper\auth\data\repositories.py                94      1     10      1    98%   48, 124->126
+src\vaultkeeper\auth\services\auth_service.py           185      7     38      8    93%   135, 209, 221, 244, 265, 318, 320, 367->exit
+src\vaultkeeper\auth\services\two_factor_service.py     126      6     28      5    93%   73, 88, 108, 166-168, 181->183
+src\vaultkeeper\auth\web\routes.py                      135     11     30     10    87%   69, 128, 130, 144, 171, 192, 206, 215-216, 238, 251, 273->280
+src\vaultkeeper\cli.py                                  126      2     20      2    97%   81, 178
+src\vaultkeeper\core\config.py                           80     16     10      0    82%   108, 112-114, 125-136
+src\vaultkeeper\core\crypto\envelope.py                  79      2     12      1    97%   58, 90
+src\vaultkeeper\core\crypto\hashing.py                   47      4      0      0    91%   73-74, 90-91
+src\vaultkeeper\core\db.py                               28      1      4      1    94%   59
+src\vaultkeeper\core\events\bus.py                       35      0     10      1    98%   33->exit
+src\vaultkeeper\core\security\builder.py                 44      1      8      1    96%   49
+src\vaultkeeper\core\security\handlers.py               112      1     26      1    99%   124
+src\vaultkeeper\core\security\headers.py                 37      0      8      1    98%   45->50
+src\vaultkeeper\core\security\ratelimit.py               39      1      2      1    95%   44
+src\vaultkeeper\generator\domain\strategies.py           90      1     26      1    98%   74
+src\vaultkeeper\generator\domain\strength.py             40      2     14      1    94%   47-48
+src\vaultkeeper\vault\data\repositories.py               70      4     14      4    90%   61, 88, 107, 124
+src\vaultkeeper\vault\data\stack.py                     140      4      4      0    97%   57, 84, 93, 96
+src\vaultkeeper\vault\domain\entries.py                  44      1     16      1    97%   58
+src\vaultkeeper\vault\services\vault_service.py          46      2      2      0    96%   45-46
+src\vaultkeeper\vault\web\routes.py                      92      1      0      0    99%   197
+-------------------------------------------------------------------------------------------------
+TOTAL                                                  2781     73    360     44    96%
+
+53 files skipped due to complete coverage.
+Coverage JSON written to file C:\Users\stive\Documents\GitHub\VaultKeeper\validation\.tmp\coverage.json
+=========================== short test summary info ===========================
+SKIPPED [1] tests\integration\test_postgres.py:55: VK_TEST_DATABASE_URL is not set
+SKIPPED [1] tests\integration\test_postgres.py:68: VK_TEST_DATABASE_URL is not set
+SKIPPED [1] tests\integration\test_postgres.py:77: VK_TEST_DATABASE_URL is not set
+174 passed, 3 skipped in 16.02s
