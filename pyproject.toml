@@ -21,7 +21,7 @@ dependencies = [
     "argon2-cffi",
     "cryptography",
     "pyotp",
-    "qrcode[pil]",
+    "qrcode",
     "zxcvbn",
 ]
 
