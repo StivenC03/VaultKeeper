@@ -58,6 +58,7 @@ skip_covered = true
 line-length = 100
 target-version = "py312"
 src = ["src", "tests"]
+extend-exclude = ["validation"]  # measurement scripts, not part of the product
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
