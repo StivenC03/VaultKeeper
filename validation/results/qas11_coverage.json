@@ -1,0 +1,168 @@
+{
+  "environment": {
+    "date": "2026-12-21T18:26:10+01:00",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1360P",
+    "logical_cpus_host": 16,
+    "docker_server": "29.10.2",
+    "docker_vm": "16 CPU, 8096968704 bytes RAM",
+    "compose": "5.8.1",
+    "git_commit": "5e32eb1"
+  },
+  "scenario": "QAS-11: full suite with coverage, local run (SQLite; postgres-marked tests skipped)",
+  "pytest_summary": "174 passed, 3 skipped in 16.02s",
+  "pytest_exit_code": 0,
+  "local_duration_s": 20.8,
+  "coverage_total_pct": 96.3,
+  "coverage_services_and_data_pct": 97.5,
+  "coverage_by_layer_pct": {
+    "services": 97.3,
+    "web": 96.6,
+    "data": 97.7,
+    "domain": 98.8
+  },
+  "ci_jobs_last_runs_on_main": [
+    {
+      "run": 50850867233,
+      "created": "2026-12-21T16:51:30Z",
+      "job": "Secret scanning (gitleaks)",
+      "conclusion": "success",
+      "duration_s": 16.0
+    },
+    {
+      "run": 50850867233,
+      "created": "2026-12-21T16:51:30Z",
+      "job": "Lint, architecture and security checks",
+      "conclusion": "success",
+      "duration_s": 27.0
+    },
+    {
+      "run": 50850867233,
+      "created": "2026-12-21T16:51:30Z",
+      "job": "Docker build and smoke test",
+      "conclusion": "success",
+      "duration_s": 49.0
+    },
+    {
+      "run": 50850867233,
+      "created": "2026-12-21T16:51:30Z",
+      "job": "Unit and integration tests",
+      "conclusion": "success",
+      "duration_s": 63.0
+    },
+    {
+      "run": 49911603800,
+      "created": "2026-12-16T21:40:11Z",
+      "job": "Docker build and smoke test",
+      "conclusion": "success",
+      "duration_s": 52.0
+    },
+    {
+      "run": 49911603800,
+      "created": "2026-12-16T21:40:11Z",
+      "job": "Lint, architecture and security checks",
+      "conclusion": "success",
+      "duration_s": 35.0
+    },
+    {
+      "run": 49911603800,
+      "created": "2026-12-16T21:40:11Z",
+      "job": "Secret scanning (gitleaks)",
+      "conclusion": "success",
+      "duration_s": 8.0
+    },
+    {
+      "run": 49911603800,
+      "created": "2026-12-16T21:40:11Z",
+      "job": "Unit and integration tests",
+      "conclusion": "success",
+      "duration_s": 57.0
+    },
+    {
+      "run": 49909264081,
+      "created": "2026-12-16T21:28:19Z",
+      "job": "Unit and integration tests",
+      "conclusion": "failure",
+      "duration_s": 66.0
+    },
+    {
+      "run": 49909264081,
+      "created": "2026-12-16T21:28:19Z",
+      "job": "Secret scanning (gitleaks)",
+      "conclusion": "success",
+      "duration_s": 9.0
+    },
+    {
+      "run": 49909264081,
+      "created": "2026-12-16T21:28:19Z",
+      "job": "Lint, architecture and security checks",
+      "conclusion": "success",
+      "duration_s": 30.0
+    },
+    {
+      "run": 49909264081,
+      "created": "2026-12-16T21:28:19Z",
+      "job": "Docker build and smoke test",
+      "conclusion": "success",
+      "duration_s": 87.0
+    },
+    {
+      "run": 49907566650,
+      "created": "2026-12-16T21:19:47Z",
+      "job": "Lint, architecture and security checks",
+      "conclusion": "success",
+      "duration_s": 32.0
+    },
+    {
+      "run": 49907566650,
+      "created": "2026-12-16T21:19:47Z",
+      "job": "Secret scanning (gitleaks)",
+      "conclusion": "success",
+      "duration_s": 8.0
+    },
+    {
+      "run": 49907566650,
+      "created": "2026-12-16T21:19:47Z",
+      "job": "Unit and integration tests",
+      "conclusion": "failure",
+      "duration_s": 53.0
+    },
+    {
+      "run": 49907566650,
+      "created": "2026-12-16T21:19:47Z",
+      "job": "Docker build and smoke test",
+      "conclusion": "success",
+      "duration_s": 51.0
+    },
+    {
+      "run": 49671736417,
+      "created": "2026-12-15T23:14:45Z",
+      "job": "Unit and integration tests",
+      "conclusion": "success",
+      "duration_s": 58.0
+    },
+    {
+      "run": 49671736417,
+      "created": "2026-12-15T23:14:45Z",
+      "job": "Secret scanning (gitleaks)",
+      "conclusion": "success",
+      "duration_s": 8.0
+    },
+    {
+      "run": 49671736417,
+      "created": "2026-12-15T23:14:45Z",
+      "job": "Lint, architecture and security checks",
+      "conclusion": "success",
+      "duration_s": 34.0
+    },
+    {
+      "run": 49671736417,
+      "created": "2026-12-15T23:14:45Z",
+      "job": "Docker build and smoke test",
+      "conclusion": "success",
+      "duration_s": 53.0
+    }
+  ],
+  "target": ">= 80 % coverage of services and data access; suite <= 3 min",
+  "met": true
+}

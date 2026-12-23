@@ -10,5 +10,5 @@ psycopg[binary]==3.3.10
 argon2-cffi==25.1.0
 cryptography==51.0.1
 pyotp==2.12.5
-qrcode[pil]==8.2
+qrcode==8.2
 zxcvbn==4.5.0
